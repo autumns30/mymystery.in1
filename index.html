@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Mystery — Modern Indian Jewellery</title>
+<meta name="description" content="My Mystery — hand-finished jewellery made in India. Follow @my_mystery.in on Instagram.">
+
+<!-- Inline SVG favicon: standalone My monogram -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Crect width='1000' height='1000' fill='%23ffffff'/%3E%3Cg fill='none' stroke='%2312100E' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M105 225 C90 265 115 315 175 312 C245 308 360 215 455 198 C485 192 495 215 480 255' stroke-width='36'/%3E%3Cpath d='M470 205 C415 330 275 565 125 730' stroke-width='52'/%3E%3Cpath d='M455 235 C435 320 410 430 402 492 C400 510 410 510 425 490 C490 405 580 285 642 252' stroke-width='20'/%3E%3Cpath d='M640 258 C595 350 535 465 512 548 C505 570 518 578 538 560' stroke-width='52'/%3E%3Cpath d='M522 560 C575 495 675 400 725 405 C745 408 748 428 735 465' stroke-width='20'/%3E%3Cpath d='M730 430 C685 535 625 675 565 765 C530 818 495 855 480 848' stroke-width='46'/%3E%3Cpath d='M480 848 C495 838 575 755 665 675 C765 585 890 540 975 555 C990 558 992 572 985 578' stroke-width='18'/%3E%3C/g%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#12100E; --ink-2:#2A2520; --muted:#6E655A;
+  --ivory:#F7F2EA; --sand:#E8DDD5; --sand-2:#DCCDBD;
+  --gold:#C39A4E; --gold-2:#E0B36C; --olive:#7E693B;
+  --line:rgba(18,16,14,.12);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --pad:clamp(20px,4vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;font-family:var(--sans);font-weight:400;font-size:15px;line-height:1.7;
+  background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{margin:0;font-weight:400}
+p{margin:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.container{width:100%;max-width:1360px;margin:0 auto;padding:0 var(--pad)}
+section{padding:clamp(64px,8vw,110px) 0}
+.eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.h2{font-family:var(--serif);font-size:clamp(32px,4.2vw,56px);line-height:1.05;letter-spacing:.005em}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px}
+.link-more{font-size:11px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:4px;white-space:nowrap;transition:opacity .25s}
+.link-more:hover{opacity:.5}
+
+/* ---------- brand lockup (monogram + MY MYSTERY wordmark) ---------- */
+.brand-lockup{display:inline-flex;align-items:center;gap:12px;line-height:1;white-space:nowrap}
+.brand-mark{width:50px;height:50px;display:block;flex-shrink:0;color:var(--ink);
+  transition:transform .3s ease}
+.brand-lockup:hover .brand-mark{transform:scale(1.05)}
+.brand-word{font-family:var(--serif);font-weight:500;font-size:clamp(16px,1.55vw,22px);
+  letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;color:var(--ink)}
+.brand-sub{display:block;font-family:var(--sans);font-size:8px;letter-spacing:.34em;
+  text-indent:.34em;color:var(--muted);margin-top:4px;text-transform:uppercase}
+
+.foot-brand .brand-lockup{gap:16px}
+.foot-brand .brand-mark{width:72px;height:72px;color:var(--ivory)}
+.foot-brand .brand-word{font-size:24px;color:var(--ivory)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 30px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  transition:background .3s,color .3s,border-color .3s,transform .3s;border:1px solid transparent}
+.btn:active{transform:translateY(1px)}
+.btn-solid{background:var(--ink);color:var(--ivory)}
+.btn-solid:hover{background:#2c2620}
+.btn-light{background:var(--ivory);color:var(--ink)}
+.btn-light:hover{background:#fff}
+.btn-ghost{border-color:rgba(247,242,234,.55);color:var(--ivory)}
+.btn-ghost:hover{background:rgba(247,242,234,.14);border-color:var(--ivory)}
+.full{width:100%}
+
+/* ---------- announcement ---------- */
+.announce{background:var(--ink);color:var(--ivory);padding:10px 16px;display:flex;
+  justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;
+  font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+.announce .dot{width:3px;height:3px;border-radius:50%;background:var(--gold-2)}
+.announce a{border-bottom:1px solid rgba(224,179,108,.6);padding-bottom:1px;color:var(--gold-2);transition:opacity .2s}
+.announce a:hover{opacity:.75}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(247,242,234,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid transparent;
+  transition:border-color .3s,box-shadow .3s}
+.site-header.is-scrolled{border-color:var(--line);box-shadow:0 6px 24px rgba(18,16,14,.05)}
+.header-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:86px;gap:12px}
+.nav-left{display:flex;gap:30px}
+.nav-left a{font-size:11px;letter-spacing:.2em;text-transform:uppercase;position:relative;padding:4px 0}
+.nav-left a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--ink);transition:width .35s}
+.nav-left a:hover::after{width:100%}
+.header-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;position:relative;transition:opacity .25s}
+.icon-btn:hover{opacity:.55}
+.icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.bag-count{position:absolute;top:4px;right:0;min-width:16px;height:16px;padding:0 4px;
+  background:var(--ink);color:var(--ivory);border-radius:999px;font-size:9px;line-height:16px;text-align:center}
+.menu-btn{display:none}
+.mobile-panel{display:none;border-top:1px solid var(--line);background:var(--ivory)}
+.mobile-panel.open{display:block}
+.mobile-panel a{display:block;padding:16px 0;font-size:12px;letter-spacing:.2em;
+  text-transform:uppercase;border-bottom:1px solid var(--line)}
+.mobile-panel a:last-child{border-bottom:0}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(86vh,800px);display:flex;align-items:flex-end;
+  background:linear-gradient(140deg,#2c2318,#12100E 62%,#3a2c1a);color:var(--ivory);overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(18,16,14,.88) 0%,rgba(18,16,14,.42) 45%,rgba(18,16,14,.06) 100%)}
+.hero-inner{position:relative;z-index:2;width:100%;padding:110px 0 78px}
+.hero .eyebrow{color:var(--gold-2)}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(44px,6.4vw,92px);
+  line-height:.98;letter-spacing:-.005em;max-width:15ch;margin:0 0 22px}
+.hero p.lead{font-size:15px;font-weight:300;line-height:1.75;max-width:44ch;
+  color:rgba(247,242,234,.86);margin:0 0 36px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ---------- categories ---------- */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat{position:relative;display:block;overflow:hidden;aspect-ratio:3/4;
+  background:linear-gradient(160deg,#E8DDD5,#C1A98F)}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.cat:hover img{transform:scale(1.06)}
+.cat::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(18,16,14,.78),rgba(18,16,14,.08) 58%,transparent)}
+.cat-text{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:28px 22px;color:var(--ivory)}
+.cat-text h3{font-family:var(--serif);font-size:27px;line-height:1.1;margin:0 0 7px}
+.cat-text p{font-size:12px;line-height:1.5;opacity:.85;max-width:26ch}
+
+/* ---------- products ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{position:relative}
+.card .media{position:relative;aspect-ratio:4/5;overflow:hidden;
+  background:linear-gradient(155deg,#F1E8DC,#DBC8B4 60%,#C9B39B)}
+.card .media img{width:100%;height:100%;object-fit:cover;
+  transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.card:hover .media img{transform:scale(1.05)}
+.badge{position:absolute;top:12px;left:12px;z-index:2;background:rgba(247,242,234,.94);
+  padding:6px 10px;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.add{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;
+  background:rgba(247,242,234,.96);padding:15px 10px;font-size:10px;letter-spacing:.22em;
+  text-transform:uppercase;transform:translateY(130%);opacity:0;transition:.35s ease}
+.card:hover .add{transform:none;opacity:1}
+.add:hover{background:#fff}
+.card-body{padding:16px 2px 0}
+.card h3{font-family:var(--serif);font-size:21px;line-height:1.2;margin:0 0 5px}
+.card .note{font-size:12px;color:var(--muted);line-height:1.55;margin:0 0 9px}
+.price{font-size:11px;letter-spacing:.08em}
+.price s{color:var(--muted);margin-right:6px}
+
+/* ---------- story ---------- */
+.story{display:grid;grid-template-columns:1.05fr 1fr;background:var(--sand)}
+.story-media{position:relative;min-height:600px;background:linear-gradient(160deg,#DCCDBD,#B49B81)}
+.story-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story-panel{padding:clamp(40px,6vw,96px);display:flex;flex-direction:column;justify-content:center}
+.story-panel .body{font-size:15px;line-height:1.85;color:var(--ink-2);max-width:47ch;margin:0 0 18px}
+.stats{display:flex;gap:44px;flex-wrap:wrap;margin:34px 0 36px}
+.stat strong{display:block;font-family:var(--serif);font-size:42px;line-height:1}
+.stat span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- editorial banner ---------- */
+.editorial{position:relative;display:grid;place-items:center;text-align:center;
+  min-height:540px;color:var(--ivory);background:var(--ink);overflow:hidden}
+.editorial>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.editorial::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(18,16,14,.3),rgba(18,16,14,.82))}
+.editorial-inner{position:relative;z-index:2;max-width:760px;padding:90px 24px}
+.editorial .eyebrow{color:var(--gold-2)}
+.editorial h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.8vw,64px);line-height:1.05;margin:0 0 20px}
+.editorial p{color:rgba(247,242,234,.82);font-weight:300;max-width:48ch;margin:0 auto 34px}
+
+/* ---------- newsletter ---------- */
+.newsletter{background:var(--sand);text-align:center}
+.newsletter p.sub{color:var(--ink-2);max-width:44ch;margin:16px auto 0;font-size:14px}
+.newsletter form{display:flex;max-width:480px;margin:34px auto 0;border-bottom:1px solid var(--ink)}
+.newsletter input{flex:1;min-width:0;background:none;border:0;padding:15px 4px;
+  font-family:var(--sans);font-size:13px;letter-spacing:.06em;color:var(--ink);outline:none}
+.newsletter input::placeholder{color:var(--muted)}
+.newsletter button{padding:15px 8px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+.newsletter .tiny{margin-top:16px;font-size:11px;color:var(--muted);letter-spacing:.04em}
+.ig-inline{display:inline-flex;align-items:center;gap:7px;margin-top:18px;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  border-bottom:1px solid var(--ink);padding-bottom:3px;transition:opacity .25s}
+.ig-inline:hover{opacity:.55}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:var(--ivory);padding:80px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:40px}
+.foot-brand p{margin-top:20px;font-size:13px;line-height:1.7;color:rgba(247,242,234,.6);max-width:30ch}
+.foot-ig{display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);
+  border-bottom:1px solid rgba(224,179,108,.5);padding-bottom:3px;transition:opacity .2s}
+.foot-ig:hover{opacity:.75}
+.foot-ig svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
+footer h4{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-2);margin:0 0 20px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+footer ul a{font-size:13px;color:rgba(247,242,234,.72);transition:color .2s}
+footer ul a:hover{color:#fff}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  border-top:1px solid rgba(247,242,234,.15);margin-top:64px;padding-top:24px;
+  font-size:11px;letter-spacing:.06em;color:rgba(247,242,234,.55)}
+
+/* ---------- cart ---------- */
+.cart-overlay{position:fixed;inset:0;z-index:70;background:rgba(18,16,14,.45);
+  opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.cart-overlay.open{opacity:1;visibility:visible}
+.cart{position:fixed;top:0;right:0;z-index:80;height:100%;width:min(430px,100%);
+  background:var(--ivory);display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  box-shadow:-24px 0 70px rgba(0,0,0,.14)}
+.cart.open{transform:none}
+.cart-head{display:flex;justify-content:space-between;align-items:center;
+  padding:24px var(--pad);border-bottom:1px solid var(--line)}
+.cart-head h2{font-family:var(--serif);font-size:26px}
+.cart-head h2 span{font-family:var(--sans);font-size:12px;color:var(--muted);letter-spacing:.1em}
+.cart-close{width:34px;height:34px;font-size:24px;line-height:1;transition:opacity .2s}
+.cart-close:hover{opacity:.5}
+.cart-items{flex:1;overflow-y:auto;padding:8px var(--pad)}
+.cart-empty{padding:60px 0;text-align:center;color:var(--muted);font-size:13px}
+.cart-empty a{display:inline-block;margin-top:16px;border-bottom:1px solid var(--ink);color:var(--ink);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding-bottom:3px}
+.cart-row{display:grid;grid-template-columns:74px 1fr auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.cart-thumb{width:74px;height:92px;background:linear-gradient(155deg,#F1E8DC,#D3BEA9);overflow:hidden}
+.cart-thumb img{width:100%;height:100%;object-fit:cover}
+.cart-info h3{font-family:var(--serif);font-size:18px;line-height:1.25;margin:0 0 4px}
+.cart-price{font-size:11px;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+.qty{display:flex;align-items:center;gap:10px;font-size:12px}
+.qty button{width:24px;height:24px;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;line-height:1}
+.qty button:hover{border-color:var(--ink)}
+.qty .remove{margin-left:8px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:2px}
+.cart-line-total{font-size:12px;letter-spacing:.06em;white-space:nowrap}
+.cart-foot{border-top:1px solid var(--line);padding:22px var(--pad) 26px}
+.ship-msg{font-size:11px;letter-spacing:.06em;color:var(--muted);margin:0 0 9px}
+.ship-bar{height:3px;background:rgba(18,16,14,.1);overflow:hidden;margin-bottom:18px}
+.ship-bar span{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
+.cart-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.cart-total span{font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.cart-total strong{font-family:var(--serif);font-size:28px;font-weight:400}
+.tiny{font-size:10px;letter-spacing:.06em;color:var(--muted);margin-top:12px;text-align:center}
+
+/* ---------- reveal ---------- */
+[data-reveal]{opacity:0;transform:translateY(22px);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+[data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  [data-reveal]{opacity:1;transform:none}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .story{grid-template-columns:1fr}
+  .story-media{min-height:420px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .nav-left{display:none}
+  .menu-btn{display:grid}
+  .header-inner{height:72px}
+  .brand-mark{width:44px;height:44px}
+  .brand-word{font-size:16px;letter-spacing:.18em;text-indent:.18em}
+}
+@media (max-width:680px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .card h3{font-size:17px}
+  .card .note{font-size:11px}
+  .add{transform:none;opacity:1;padding:12px 6px;font-size:9px;left:8px;right:8px;bottom:8px}
+  .cat-text{padding:20px 16px}
+  .cat-text h3{font-size:21px}
+  .cat-text p{font-size:11px}
+  .hero{min-height:76vh}
+  .hero-inner{padding:80px 0 54px}
+  .stats{gap:28px}
+  .stat strong{font-size:34px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:14px}
+  .announce{font-size:9px;letter-spacing:.16em;gap:10px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .foot-brand{grid-column:1/-1}
+  .brand-lockup{gap:9px}
+  .brand-mark{width:38px;height:38px}
+  .brand-word{font-size:13.5px;letter-spacing:.16em;text-indent:.16em}
+  .foot-brand .brand-mark{width:58px;height:58px}
+  .foot-brand .brand-word{font-size:20px}
+  .header-actions{gap:4px}
+  .icon-btn{width:34px;height:34px}
+  .icon-btn svg{width:17px;height:17px}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- ============ STANDALONE "My" MONOGRAM SYMBOL ============ -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <symbol id="mymystery-monogram" viewBox="0 0 1000 1000">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Lead-in curl to first peak -->
+        <path d="M 105 225
+                 C 90 265, 115 315, 175 312
+                 C 245 308, 360 215, 455 198
+                 C 485 192, 495 215, 480 255"
+              stroke-width="38"/>
+        <!-- Main M downstroke (thick) -->
+        <path d="M 470 205
+                 C 415 330, 275 565, 125 730"
+              stroke-width="54"/>
+        <!-- First inner hairline upstroke to second peak -->
+        <path d="M 455 235
+                 C 435 320, 410 430, 402 492
+                 C 400 510, 410 510, 425 490
+                 C 490 405, 580 285, 642 252"
+              stroke-width="19"/>
+        <!-- Second downstroke (thick) -->
+        <path d="M 640 258
+                 C 595 350, 535 465, 512 548
+                 C 505 570, 518 578, 538 560"
+              stroke-width="52"/>
+        <!-- Second upstroke (hairline) to third peak -->
+        <path d="M 522 560
+                 C 575 495, 675 400, 725 405
+                 C 745 408, 748 428, 735 465"
+              stroke-width="19"/>
+        <!-- Y stem downstroke (thick) -->
+        <path d="M 730 430
+                 C 685 535, 625 675, 565 765
+                 C 530 818, 495 855, 480 848"
+              stroke-width="46"/>
+        <!-- Bottom loop sweeping tail to right -->
+        <path d="M 480 848
+                 C 495 838, 575 755, 665 675
+                 C 765 585, 890 540, 975 555
+                 C 990 558, 992 572, 985 578"
+              stroke-width="17"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ANNOUNCEMENT -->
+<div class="announce">
+  <span>My Mystery — Handcrafted in India</span><span class="dot"></span>
+  <span>Delivered in 5–7 days</span><span class="dot"></span>
+  <span>Complimentary shipping over $200</span><span class="dot"></span>
+  <a href="https://www.instagram.com/my_mystery.in/" target="_blank" rel="noopener noreferrer">@my_mystery.in</a>
+</div>
+
+<!-- HEADER -->
+<header class="site-header" id="header">
+  <div class="container header-inner">
+    <nav class="nav-left" aria-label="Primary">
+      <a href="#shop">Shop</a>
+      <a href="#collections">Collections</a>
+      <a href="#gifting">Gifting</a>
+      <a href="#story">Our Story</a>
+    </nav>
+
+    <!-- MONOGRAM + MY MYSTERY BRAND NAME LOCKUP -->
+    <a href="#top" class="brand-lockup" aria-label="My Mystery — Home">
+      <svg class="brand-mark" viewBox="0 0 1000 1000" role="img" aria-label="My Mystery monogram">
+        <use href="#mymystery-monogram"/>
+      </svg>
+      <span>
+        <span class="brand-word" data-brand>My Mystery</span>
+        <span class="brand-sub">Fine Jewellery</span>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <!-- Instagram link -> @my_mystery.in -->
+      <a class="icon-btn" href="https://www.instagram.com/my_mystery.in/" target="_blank"
+         rel="noopener noreferrer" aria-label="My Mystery on Instagram (@my_mystery.in)" title="@my_mystery.in">
+        <svg viewBox="0 0 24 24">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <button class="icon-btn" type="button" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      </button>
+      <button class="icon-btn" type="button" data-cart-open aria-label="Open shopping bag">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+        <span class="bag-count" data-count>0</span>
+      </button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-label="Menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-panel" id="mobilePanel">
+    <div class="container">
+      <a href="#shop">Shop</a>
+      <a href="#collections">Collections</a>
+      <a href="#gifting">Gifting</a>
+      <a href="#story">Our Story</a>
+      <a href="https://www.instagram.com/my_mystery.in/" target="_blank" rel="noopener noreferrer">Instagram — @my_mystery.in</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1800&q=80"
+         alt="" onerror="this.remove()">
+    <div class="hero-inner">
+      <div class="container">
+        <p class="eyebrow">My Mystery — The Art of Thoughtful Gifting</p>
+        <h1>Jewellery that means something.</h1>
+        <p class="lead">Hand-finished in India by My Mystery, made to be worn every day — and gifted with intention.</p>
+        <div class="hero-actions">
+          <a href="#shop" class="btn btn-light">Shop the collection</a>
+          <a href="#story" class="btn btn-ghost">Our story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTIONS -->
+  <section id="collections">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="eyebrow">Shop by story</p>
+          <h2 class="h2">Find the piece that speaks.</h2>
+        </div>
+        <a href="#shop" class="link-more">View all</a>
+      </div>
+
+      <div class="cats">
+        <a class="cat" href="#shop" data-reveal>
+          <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=80"
+               alt="The Grand Indian Wedding" loading="lazy" onerror="this.remove()">
+          <div class="cat-text">
+            <h3>The Grand Indian Wedding</h3>
+            <p>Heirloom silhouettes for every function on the calendar.</p>
+          </div>
+        </a>
+
+        <a class="cat" href="#shop" data-reveal>
+          <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=900&q=80"
+               alt="Spiritual Gifts" loading="lazy" onerror="this.remove()">
+          <div class="cat-text">
+            <h3>Spiritual Gifts</h3>
+            <p>Blessings, boxed and ready to give.</p>
+          </div>
+        </a>
+
+        <a class="cat" href="#charms" data-reveal>
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=80"
+               alt="Charms & Birthstones" loading="lazy" onerror="this.remove()">
+          <div class="cat-text">
+            <h3>Charms &amp; Birthstones</h3>
+            <p>Luck, love and the stars, made wearable.</p>
+          </div>
+        </a>
+
+        <a class="cat" href="#shop" data-reveal>
+          <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=80"
+               alt="Gifts for Him" loading="lazy" onerror="this.remove()">
+          <div class="cat-text">
+            <h3>Gifts for Him</h3>
+            <p>Chakra bracelets and sterling silver, gift-ready.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BESTSELLERS -->
+  <section id="shop" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="eyebrow">Best sellers</p>
+          <h2 class="h2">The pieces you keep coming back to.</h2>
+        </div>
+        <a href="#charms" class="link-more">View all</a>
+      </div>
+      <div class="grid" id="bestGrid"></div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" style="padding:0">
+    <div class="story">
+      <div class="story-media" data-reveal>
+        <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=1200&q=80"
+             alt="My Mystery hand-finished jewellery" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="story-panel" data-reveal>
+        <p class="eyebrow">Our story</p>
+        <h2 class="h2" style="margin-bottom:26px">East meets West,<br>in every piece.</h2>
+        <p class="body">My Mystery began with a simple idea: that traditional Indian craft deserves a place in an everyday wardrobe. Every piece is made by hand — filigree, mirror polki, jhumkas — then pared back for a life lived in the modern world.</p>
+        <p class="body">Nothing is made for a single occasion. Wear it to a wedding, wear it on a Tuesday. The meaning is yours to decide.</p>
+        <div class="stats">
+          <div class="stat"><strong>15+</strong><span>Years of craft</span></div>
+          <div class="stat"><strong>100%</strong><span>Hand-finished</span></div>
+          <div class="stat"><strong>2</strong><span>Sisters, one label</span></div>
+        </div>
+        <a href="https://www.instagram.com/my_mystery.in/" target="_blank" rel="noopener noreferrer" class="ig-inline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          Follow @my_mystery.in
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIFTING BANNER -->
+  <section id="gifting" class="editorial" style="padding:0">
+    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1800&q=80"
+         alt="" loading="lazy" onerror="this.remove()">
+    <div class="editorial-inner" data-reveal>
+      <p class="eyebrow">My Mystery Gifting</p>
+      <h2>Some gifts say it better than words.</h2>
+      <p>Every My Mystery order arrives boxed, ribboned and ready to give — with a handwritten note if you'd like one.</p>
+      <a href="#shop" class="btn btn-light">Shop gifts</a>
+    </div>
+  </section>
+
+  <!-- CHARMS -->
+  <section id="charms">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="eyebrow">Charms &amp; birthstones</p>
+          <h2 class="h2">A little meaning, worn close.</h2>
+        </div>
+        <a href="#shop" class="link-more">View all</a>
+      </div>
+      <div class="grid" id="charmGrid"></div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter" id="newsletter">
+    <div class="container" data-reveal>
+      <p class="eyebrow">The My Mystery Circle</p>
+      <h2 class="h2">Join the circle.</h2>
+      <p class="sub">First look at new My Mystery collections, restocks and stories — plus 10% off your first order.</p>
+      <form id="newsForm">
+        <input type="email" required placeholder="Your email address" aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="tiny">No noise. Unsubscribe whenever you like.</p>
+      <div>
+        <a class="ig-inline" href="https://www.instagram.com/my_mystery.in/" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          @my_mystery.in
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand-lockup" aria-label="My Mystery">
+          <svg class="brand-mark" viewBox="0 0 1000 1000" role="img" aria-label="My Mystery monogram">
+            <use href="#mymystery-monogram"/>
+          </svg>
+          <span>
+            <span class="brand-word" data-brand>My Mystery</span>
+            <span class="brand-sub" style="color:rgba(247,242,234,.55)">Fine Jewellery</span>
+          </span>
+        </div>
+        <p>Hand-finished jewellery made in India by My Mystery, for the woman who dresses for herself.</p>
+        <a class="foot-ig" href="https://www.instagram.com/my_mystery.in/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          @my_mystery.in
+        </a>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#shop">New arrivals</a></li>
+          <li><a href="#shop">Best sellers</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#charms">Charms</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Size guide</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/my_mystery.in/" target="_blank" rel="noopener noreferrer">Instagram — @my_mystery.in</a></li>
+          <li><a href="https://www.instagram.com/my_mystery.in/" target="_blank" rel="noopener noreferrer">DM to order</a></li>
+          <li><a href="#story">Journal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 <span data-brand>My Mystery</span>. All rights reserved.</span>
+      <span>Terms · Privacy · Shipping</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" data-cart-close></div>
+<aside class="cart" id="cart" aria-label="Shopping bag" aria-hidden="true">
+  <div class="cart-head">
+    <h2>Your bag <span data-count>0</span></h2>
+    <button class="cart-close" type="button" data-cart-close aria-label="Close bag">×</button>
+  </div>
+  <div class="cart-items" data-cart-items></div>
+  <div class="cart-foot">
+    <p class="ship-msg" data-ship-msg></p>
+    <div class="ship-bar"><span data-ship-bar></span></div>
+    <div class="cart-total">
+      <span>Subtotal</span>
+      <strong data-subtotal>$0.00</strong>
+    </div>
+    <button class="btn btn-solid full" type="button">Checkout</button>
+    <p class="tiny">Taxes and duties calculated at checkout.</p>
+  </div>
+</aside>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============ BRAND ============ */
+  const BRAND = 'My Mystery';
+  const INSTAGRAM = 'https://www.instagram.com/my_mystery.in/';
+  document.querySelectorAll('[data-brand]').forEach(function (el) { el.textContent = BRAND; });
+  document.title = BRAND + ' — Modern Indian Jewellery';
+
+  /* ============ DATA ============ */
+  var IMG = 'https://images.unsplash.com/';
+  var Q = '?auto=format&fit=crop&w=900&q=80';
+
+  var BEST = [
+    { id: 'sitara',   title: 'Sitara Mirror-Polki Maang Tikka', note: 'A crown of tiny mirrors', price: 64,  badge: 'New',      img: IMG + 'photo-1617038220319-276d3cfab638' + Q },
+    { id: 'kamal',    title: 'Kamal Polki Necklace',            note: 'Lotus, set in gold',       price: 80,  img: IMG + 'photo-1605100804763-247f67b3557e' + Q },
+    { id: 'devika',   title: 'Devika Charm Bangle',             note: 'Stack it or solo it',      price: 97,  badge: 'Bestseller', img: IMG + 'photo-1573408301185-9146fe634ad0' + Q },
+    { id: 'chaandni', title: 'Chaandni Maang Teeka',            note: 'Moonlight, in pearls',     price: 56,  img: IMG + 'photo-1535632066927-ab7c9ab60908' + Q },
+    { id: 'heirloom', title: 'Heirloom Filigree Studs',         note: 'Delicate, everyday, gold',  price: 53,  img: IMG + 'photo-1620656798579-1984d9e87df7' + Q },
+    { id: 'meerut',   title: 'Meerut Jhumkas with Pearl Strings', note: 'Featherlight, all evening', price: 85, badge: 'New', img: IMG + 'photo-1631982690223-8aa4be0a2497' + Q },
+    { id: 'saanjh',   title: 'Saanjh Layered Necklace',         note: 'Two chains, one story',    price: 66,  compare: 78, img: IMG + 'photo-1584302179602-e4c3d3fd629d' + Q },
+    { id: 'mor',      title: 'Mor Choker Necklace',             note: 'A statement, not a shout', price: 146, img: IMG + 'photo-1608042314453-ae338d80c427' + Q }
+  ];
+
+  var CHARMS = [
+    { id: 'canvas',  title: 'Charm Canvas Stacked Bracelet',     note: 'Build it piece by piece', price: 60, img: IMG + 'photo-1611591437281-460bfbe1220a' + Q },
+    { id: 'elephant',title: 'Elephant Charm — New Beginnings',   note: 'For luck and clear roads', price: 38, img: IMG + 'photo-1611652022419-a9419f74343d' + Q },
+    { id: 'pearl',   title: 'June Birthstone Charm — Pearl',     note: 'A quiet kind of light',   price: 23, img: IMG + 'photo-1602173574767-37ac01994b2a' + Q },
+    { id: 'sunmoon', title: 'Sun &amp; Moon Flip Charm',         note: 'Two sides, one pendant',   price: 38, badge: 'Bestseller', img: IMG + 'photo-1599643478518-a784e5dc4c8f' + Q }
+  ];
+
+  /* ============ RENDER PRODUCTS ============ */
+  function money(n) { return '$' + n.toFixed(2); }
+
+  function cardHTML(p) {
+    var price = p.compare
+      ? '<s>' + money(p.compare) + '</s> ' + money(p.price) + ' USD'
+      : money(p.price) + ' USD';
+    return '<article class="card" data-reveal>' +
+      '<div class="media">' +
+        (p.badge ? '<span class="badge">' + p.badge + '</span>' : '') +
+        '<img src="' + p.img + '" alt="' + p.title.replace(/&amp;/g, '&') + '" loading="lazy" onerror="this.remove()">' +
+        '<button class="add" type="button" data-add="' + p.id + '">Add to bag</button>' +
+      '</div>' +
+      '<div class="card-body">' +
+        '<h3>' + p.title + '</h3>' +
+        '<p class="note">' + p.note + '</p>' +
+        '<p class="price">' + price + '</p>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderGrid(el, list) {
+    if (!el) return;
+    el.innerHTML = list.map(cardHTML).join('');
+  }
+  renderGrid(document.getElementById('bestGrid'), BEST);
+  renderGrid(document.getElementById('charmGrid'), CHARMS);
+
+  /* ============ CART ============ */
+  var cart = [];
+  var ALL = BEST.concat(CHARMS);
+  var cartEl = document.getElementById('cart');
+  var overlay = document.getElementById('cartOverlay');
+  var itemsEl = document.querySelector('[data-cart-items]');
+  var subtotalEl = document.querySelector('[data-subtotal]');
+  var shipMsgEl = document.querySelector('[data-ship-msg]');
+  var shipBarEl = document.querySelector('[data-ship-bar]');
+  var countEls = document.querySelectorAll('[data-count]');
+  var THRESHOLD = 200;
+
+  function findProduct(id) {
+    for (var i = 0; i < ALL.length; i++) if (ALL[i].id === id) return ALL[i];
+    return null;
+  }
+
+  function totalQty() {
+    return cart.reduce(function (n, l) { return n + l.qty; }, 0);
+  }
+
+  function subtotal() {
+    return cart.reduce(function (n, l) {
+      var p = findProduct(l.id);
+      return n + (p ? p.price * l.qty : 0);
+    }, 0);
+  }
+
+  function renderCart() {
+    var qty = totalQty();
+
+    countEls.forEach(function (el) { el.textContent = qty; });
+
+    if (!cart.length) {
+      itemsEl.innerHTML = '<div class="cart-empty">Your My Mystery bag is empty.<br><a href="#shop" data-cart-close>Start with the best sellers</a></div>';
+    } else {
+      itemsEl.innerHTML = cart.map(function (line) {
+        var p = findProduct(line.id);
+        return '<div class="cart-row">' +
+          '<div class="cart-thumb"><img src="' + p.img + '" alt="" onerror="this.remove()"></div>' +
+          '<div class="cart-info">' +
+            '<h3>' + p.title + '</h3>' +
+            '<p class="cart-price">' + money(p.price) + ' USD</p>' +
+            '<div class="qty">' +
+              '<button type="button" data-dec="' + p.id + '" aria-label="Decrease quantity">−</button>' +
+              '<span>' + line.qty + '</span>' +
+              '<button type="button" data-inc="' + p.id + '" aria-label="Increase quantity">+</button>' +
+              '<button type="button" class="remove" data-remove="' + p.id + '">Remove</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="cart-line-total">' + money(p.price * line.qty) + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    var sub = subtotal();
+    subtotalEl.textContent = money(sub);
+
+    if (sub >= THRESHOLD) {
+      shipMsgEl.textContent = 'You’ve unlocked complimentary shipping.';
+    } else {
+      shipMsgEl.textContent = 'You’re ' + money(THRESHOLD - sub) + ' away from complimentary shipping.';
+    }
+    shipBarEl.style.width = Math.min(100, (sub / THRESHOLD) * 100) + '%';
+  }
+
+  function openCart() {
+    cartEl.classList.add('open');
+    overlay.classList.add('open');
+    cartEl.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('locked');
+  }
+
+  function closeCart() {
+    cartEl.classList.remove('open');
+    overlay.classList.remove('open');
+    cartEl.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('locked');
+  }
+
+  function addToCart(id) {
+    var line = null;
+    for (var i = 0; i < cart.length; i++) if (cart[i].id === id) line = cart[i];
+    if (line) line.qty += 1;
+    else cart.push({ id: id, qty: 1 });
+    renderCart();
+    openCart();
+  }
+
+  document.addEventListener('click', function (e) {
+    var addBtn = e.target.closest('[data-add]');
+    if (addBtn) { addToCart(addBtn.getAttribute('data-add')); return; }
+
+    var inc = e.target.closest('[data-inc]');
+    if (inc) {
+      var idI = inc.getAttribute('data-inc');
+      cart.forEach(function (l) { if (l.id === idI) l.qty += 1; });
+      renderCart();
+      return;
+    }
+
+    var dec = e.target.closest('[data-dec]');
+    if (dec) {
+      var idD = dec.getAttribute('data-dec');
+      cart = cart.map(function (l) { return l.id === idD ? { id: l.id, qty: l.qty - 1 } : l; })
+                 .filter(function (l) { return l.qty > 0; });
+      renderCart();
+      return;
+    }
+
+    var rem = e.target.closest('[data-remove]');
+    if (rem) {
+      var idR = rem.getAttribute('data-remove');
+      cart = cart.filter(function (l) { return l.id !== idR; });
+      renderCart();
+      return;
+    }
+
+    if (e.target.closest('[data-cart-open]')) { openCart(); return; }
+    if (e.target.closest('[data-cart-close]')) { closeCart(); return; }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeCart();
+  });
+
+  /* ============ MOBILE MENU ============ */
+  var panel = document.getElementById('mobilePanel');
+  var menuBtn = document.querySelector('[data-menu-toggle]');
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function () { panel.classList.toggle('open'); });
+  }
+  panel.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { panel.classList.remove('open'); });
+  });
+
+  /* ============ HEADER ON SCROLL ============ */
+  var header = document.getElementById('header');
+  function onScroll() {
+    header.classList.toggle('is-scrolled', window.scrollY > 12);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ============ REVEAL ON SCROLL ============ */
+  var observer = null;
+  function initReveal() {
+    var els = document.querySelectorAll('[data-reveal]:not(.in)');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    if (!observer) {
+      observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    }
+    els.forEach(function (el) { observer.observe(el); });
+  }
+  initReveal();
+
+  /* ============ NEWSLETTER ============ */
+  var form = document.getElementById('newsForm');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      form.innerHTML = '<p style="padding:15px 4px;font-size:12px;letter-spacing:.16em;text-transform:uppercase">Thank you — check your inbox.</p>';
+    });
+  }
+
+  renderCart();
+})();
+</script>
+</body>
+</html>
