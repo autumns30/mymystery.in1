@@ -9,6 +9,9 @@
 <!-- Inline SVG favicon: standalone My monogram -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Crect width='1000' height='1000' fill='%23ffffff'/%3E%3Cg fill='none' stroke='%2312100E' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M105 225 C90 265 115 315 175 312 C245 308 360 215 455 198 C485 192 495 215 480 255' stroke-width='36'/%3E%3Cpath d='M470 205 C415 330 275 565 125 730' stroke-width='52'/%3E%3Cpath d='M455 235 C435 320 410 430 402 492 C400 510 410 510 425 490 C490 405 580 285 642 252' stroke-width='20'/%3E%3Cpath d='M640 258 C595 350 535 465 512 548 C505 570 518 578 538 560' stroke-width='52'/%3E%3Cpath d='M522 560 C575 495 675 400 725 405 C745 408 748 428 735 465' stroke-width='20'/%3E%3Cpath d='M730 430 C685 535 625 675 565 765 C530 818 495 855 480 848' stroke-width='46'/%3E%3Cpath d='M480 848 C495 838 575 755 665 675 C765 585 890 540 975 555 C990 558 992 572 985 578' stroke-width='18'/%3E%3C/g%3E%3C/svg%3E">
 
+<!-- Google Identity Services -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -24,6 +27,7 @@
   --pad:clamp(20px,4vw,48px);
 }
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{margin:0;font-family:var(--sans);font-weight:400;font-size:15px;line-height:1.7;
   background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -93,6 +97,11 @@ section{padding:clamp(64px,8vw,110px) 0}
 .icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .bag-count{position:absolute;top:4px;right:0;min-width:16px;height:16px;padding:0 4px;
   background:var(--ink);color:var(--ivory);border-radius:999px;font-size:9px;line-height:16px;text-align:center}
+
+.account-avatar-mini{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--ivory);
+  display:grid;place-items:center;font-size:10px;line-height:1;overflow:hidden;font-family:var(--sans)}
+.account-avatar-mini img{width:100%;height:100%;object-fit:cover}
+
 .menu-btn{display:none}
 .mobile-panel{display:none;border-top:1px solid var(--line);background:var(--ivory)}
 .mobile-panel.open{display:block}
@@ -237,6 +246,69 @@ footer ul a:hover{color:#fff}
 .cart-total strong{font-family:var(--serif);font-size:28px;font-weight:400}
 .tiny{font-size:10px;letter-spacing:.06em;color:var(--muted);margin-top:12px;text-align:center}
 
+/* ---------- account drawer ---------- */
+.account-overlay{position:fixed;inset:0;z-index:70;background:rgba(18,16,14,.45);
+  opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.account-overlay.open{opacity:1;visibility:visible}
+.account{position:fixed;top:0;right:0;z-index:80;height:100%;width:min(460px,100%);
+  background:var(--ivory);display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  box-shadow:-24px 0 70px rgba(0,0,0,.14)}
+.account.open{transform:none}
+.account-head{display:flex;justify-content:space-between;align-items:center;
+  padding:24px var(--pad);border-bottom:1px solid var(--line);flex-shrink:0}
+.account-head h2{font-family:var(--serif);font-size:26px;font-weight:400}
+.account-body{flex:1;overflow-y:auto;padding:24px var(--pad) 34px}
+
+.auth-view h3{font-family:var(--serif);font-size:30px;font-weight:400;line-height:1.1;margin:0 0 12px}
+.auth-view .lead{font-size:13px;color:var(--ink-2);line-height:1.75;margin:0 0 24px;max-width:38ch}
+.google-btn-wrap{min-height:44px;margin-bottom:12px;display:flex;justify-content:flex-start}
+.demo-btn{margin-bottom:12px}
+.auth-note{font-size:10px;line-height:1.65;color:var(--muted);letter-spacing:.02em;margin:0}
+.auth-benefits{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.auth-benefits li{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.auth-benefits li::before{content:'—';color:var(--gold)}
+
+.user-card{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.user-avatar{width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--ivory);
+  display:grid;place-items:center;font-family:var(--serif);font-size:20px;overflow:hidden;flex-shrink:0}
+.user-avatar img{width:100%;height:100%;object-fit:cover}
+.user-meta{flex:1;min-width:0}
+.user-meta strong{display:block;font-family:var(--serif);font-size:21px;line-height:1.2;font-weight:500;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-meta span{display:block;font-size:11px;color:var(--muted);letter-spacing:.04em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.signout-btn{font-size:10px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--line);
+  padding-bottom:2px;color:var(--muted);transition:color .2s,border-color .2s;white-space:nowrap}
+.signout-btn:hover{color:var(--ink);border-color:var(--ink)}
+
+.profile-form{display:grid;gap:18px;margin-top:22px}
+.form-section-title{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);
+  margin:8px 0 -4px;padding-top:8px;border-top:1px solid var(--line)}
+.form-section-title:first-child{border-top:0;padding-top:0;margin-top:0}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{
+  width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);
+  padding:8px 0;font-family:var(--sans);font-size:13px;color:var(--ink);
+  border-radius:0;outline:none;transition:border-color .25s;
+}
+.field select{padding-right:18px;cursor:pointer}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink)}
+.field input[readonly]{color:var(--muted)}
+.field textarea{resize:vertical;min-height:64px}
+.check-row{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:var(--ink-2);line-height:1.5;cursor:pointer}
+.check-row input{width:16px;height:16px;accent-color:var(--ink);margin-top:2px;flex-shrink:0}
+.saved-msg{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);text-align:center;margin-top:2px}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:26px;z-index:110;transform:translate(-50%,16px);
+  background:var(--ink);color:var(--ivory);padding:13px 22px;
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
 /* ---------- reveal ---------- */
 [data-reveal]{opacity:0;transform:translateY(22px);
   transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -285,6 +357,7 @@ footer ul a:hover{color:#fff}
   .header-actions{gap:4px}
   .icon-btn{width:34px;height:34px}
   .icon-btn svg{width:17px;height:17px}
+  .form-row{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -295,43 +368,13 @@ footer ul a:hover{color:#fff}
   <defs>
     <symbol id="mymystery-monogram" viewBox="0 0 1000 1000">
       <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <!-- Lead-in curl to first peak -->
-        <path d="M 105 225
-                 C 90 265, 115 315, 175 312
-                 C 245 308, 360 215, 455 198
-                 C 485 192, 495 215, 480 255"
-              stroke-width="38"/>
-        <!-- Main M downstroke (thick) -->
-        <path d="M 470 205
-                 C 415 330, 275 565, 125 730"
-              stroke-width="54"/>
-        <!-- First inner hairline upstroke to second peak -->
-        <path d="M 455 235
-                 C 435 320, 410 430, 402 492
-                 C 400 510, 410 510, 425 490
-                 C 490 405, 580 285, 642 252"
-              stroke-width="19"/>
-        <!-- Second downstroke (thick) -->
-        <path d="M 640 258
-                 C 595 350, 535 465, 512 548
-                 C 505 570, 518 578, 538 560"
-              stroke-width="52"/>
-        <!-- Second upstroke (hairline) to third peak -->
-        <path d="M 522 560
-                 C 575 495, 675 400, 725 405
-                 C 745 408, 748 428, 735 465"
-              stroke-width="19"/>
-        <!-- Y stem downstroke (thick) -->
-        <path d="M 730 430
-                 C 685 535, 625 675, 565 765
-                 C 530 818, 495 855, 480 848"
-              stroke-width="46"/>
-        <!-- Bottom loop sweeping tail to right -->
-        <path d="M 480 848
-                 C 495 838, 575 755, 665 675
-                 C 765 585, 890 540, 975 555
-                 C 990 558, 992 572, 985 578"
-              stroke-width="17"/>
+        <path d="M 105 225 C 90 265, 115 315, 175 312 C 245 308, 360 215, 455 198 C 485 192, 495 215, 480 255" stroke-width="38"/>
+        <path d="M 470 205 C 415 330, 275 565, 125 730" stroke-width="54"/>
+        <path d="M 455 235 C 435 320, 410 430, 402 492 C 400 510, 410 510, 425 490 C 490 405, 580 285, 642 252" stroke-width="19"/>
+        <path d="M 640 258 C 595 350, 535 465, 512 548 C 505 570, 518 578, 538 560" stroke-width="52"/>
+        <path d="M 522 560 C 575 495, 675 400, 725 405 C 745 408, 748 428, 735 465" stroke-width="19"/>
+        <path d="M 730 430 C 685 535, 625 675, 565 765 C 530 818, 495 855, 480 848" stroke-width="46"/>
+        <path d="M 480 848 C 495 838, 575 755, 665 675 C 765 585, 890 540, 975 555 C 990 558, 992 572, 985 578" stroke-width="17"/>
       </g>
     </symbol>
   </defs>
@@ -367,7 +410,6 @@ footer ul a:hover{color:#fff}
     </a>
 
     <div class="header-actions">
-      <!-- Instagram link -> @my_mystery.in -->
       <a class="icon-btn" href="https://www.instagram.com/my_mystery.in/" target="_blank"
          rel="noopener noreferrer" aria-label="My Mystery on Instagram (@my_mystery.in)" title="@my_mystery.in">
         <svg viewBox="0 0 24 24">
@@ -376,13 +418,24 @@ footer ul a:hover{color:#fff}
           <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>
         </svg>
       </a>
+
+      <!-- Account / Profile trigger -->
+      <button class="icon-btn account-btn" type="button" data-account-open aria-label="Account">
+        <svg class="account-icon" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/>
+        </svg>
+        <span class="account-avatar-mini" data-account-avatar hidden></span>
+      </button>
+
       <button class="icon-btn" type="button" aria-label="Search">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
       </button>
+
       <button class="icon-btn" type="button" data-cart-open aria-label="Open shopping bag">
         <svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
         <span class="bag-count" data-count>0</span>
       </button>
+
       <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-label="Menu">
         <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -395,6 +448,7 @@ footer ul a:hover{color:#fff}
       <a href="#collections">Collections</a>
       <a href="#gifting">Gifting</a>
       <a href="#story">Our Story</a>
+      <a href="#" data-account-open>Account / Sign in</a>
       <a href="https://www.instagram.com/my_mystery.in/" target="_blank" rel="noopener noreferrer">Instagram — @my_mystery.in</a>
     </div>
   </div>
@@ -634,8 +688,163 @@ footer ul a:hover{color:#fff}
       <span>Subtotal</span>
       <strong data-subtotal>$0.00</strong>
     </div>
-    <button class="btn btn-solid full" type="button">Checkout</button>
+    <button class="btn btn-solid full" id="checkoutBtn" type="button">Checkout</button>
     <p class="tiny">Taxes and duties calculated at checkout.</p>
+  </div>
+</aside>
+
+<!-- ACCOUNT / PROFILE DRAWER -->
+<div class="account-overlay" id="accountOverlay" data-account-close></div>
+<aside class="account" id="account" aria-label="Account" aria-hidden="true">
+  <div class="account-head">
+    <h2>Account</h2>
+    <button class="cart-close" type="button" data-account-close aria-label="Close account">×</button>
+  </div>
+
+  <div class="account-body">
+    <!-- LOGGED OUT VIEW -->
+    <div class="auth-view" id="authView">
+      <h3>Welcome to<br>My Mystery.</h3>
+      <p class="lead">Sign in with Google to save your delivery details, ring sizes and gifting preferences — so checkout is faster next time.</p>
+
+      <div class="google-btn-wrap" id="googleBtn"></div>
+
+      <button class="btn btn-solid full demo-btn" id="demoLoginBtn" type="button" hidden>
+        Continue with Google (Demo)
+      </button>
+
+      <p class="auth-note" id="googleConfigNote">Loading sign-in…</p>
+
+      <ul class="auth-benefits">
+        <li>Save your address &amp; phone number</li>
+        <li>Remember ring / bangle size and finish</li>
+        <li>Default gift-wrap &amp; WhatsApp preferences</li>
+      </ul>
+    </div>
+
+    <!-- LOGGED IN VIEW -->
+    <div id="profileView" hidden>
+      <div class="user-card">
+        <div class="user-avatar" id="userAvatar"></div>
+        <div class="user-meta">
+          <strong id="userName">My Mystery Member</strong>
+          <span id="userEmail"></span>
+        </div>
+        <button class="signout-btn" id="signOutBtn" type="button">Sign out</button>
+      </div>
+
+      <form class="profile-form" id="profileForm" novalidate>
+        <p class="form-section-title">Personal details</p>
+
+        <div class="field">
+          <label for="pf-fullName">Full name</label>
+          <input id="pf-fullName" name="fullName" type="text" autocomplete="name" placeholder="Your full name">
+        </div>
+
+        <div class="field">
+          <label for="pf-email">Email (from Google)</label>
+          <input id="pf-email" name="email" type="email" readonly>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="pf-phone">Phone number</label>
+            <input id="pf-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91">
+          </div>
+          <div class="field">
+            <label for="pf-dob">Date of birth</label>
+            <input id="pf-dob" name="dob" type="date">
+          </div>
+        </div>
+
+        <p class="form-section-title">Shipping address</p>
+
+        <div class="field">
+          <label for="pf-address1">Address line 1</label>
+          <input id="pf-address1" name="address1" type="text" autocomplete="address-line1" placeholder="House / flat, street">
+        </div>
+
+        <div class="field">
+          <label for="pf-address2">Address line 2</label>
+          <input id="pf-address2" name="address2" type="text" autocomplete="address-line2" placeholder="Landmark, area (optional)">
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="pf-city">City</label>
+            <input id="pf-city" name="city" type="text" autocomplete="address-level2">
+          </div>
+          <div class="field">
+            <label for="pf-state">State</label>
+            <input id="pf-state" name="state" type="text" autocomplete="address-level1">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="pf-pincode">PIN code</label>
+            <input id="pf-pincode" name="pincode" type="text" inputmode="numeric" autocomplete="postal-code">
+          </div>
+          <div class="field">
+            <label for="pf-country">Country</label>
+            <input id="pf-country" name="country" type="text" autocomplete="country-name" value="India">
+          </div>
+        </div>
+
+        <p class="form-section-title">Jewellery preferences</p>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="pf-ringSize">Ring / bangle size</label>
+            <select id="pf-ringSize" name="ringSize">
+              <option value="">Not sure</option>
+              <option value="8">8</option>
+              <option value="10">10</option>
+              <option value="12">12</option>
+              <option value="14">14</option>
+              <option value="16">16</option>
+              <option value="18">18</option>
+              <option value="20">20</option>
+              <option value="XS">XS</option>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="pf-finish">Preferred finish</label>
+            <select id="pf-finish" name="finish">
+              <option value="">No preference</option>
+              <option value="Antique Gold">Antique Gold</option>
+              <option value="Rose Gold">Rose Gold</option>
+              <option value="Sterling Silver">Sterling Silver</option>
+              <option value="Oxidised">Oxidised</option>
+              <option value="Mix & Match">Mix &amp; Match</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pf-notes">Measurements / gifting notes</label>
+          <textarea id="pf-notes" name="notes" placeholder="Necklace length, engraving text, gift message…"></textarea>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" name="giftWrap">
+          <span>Gift-wrap my orders by default</span>
+        </label>
+
+        <label class="check-row">
+          <input type="checkbox" name="whatsapp" checked>
+          <span>Send order updates on WhatsApp</span>
+        </label>
+
+        <button class="btn btn-solid full" type="submit">Save details</button>
+        <p class="saved-msg" id="savedMsg" hidden>Saved ✓</p>
+      </form>
+    </div>
   </div>
 </aside>
 
@@ -643,11 +852,52 @@ footer ul a:hover{color:#fff}
 (function () {
   'use strict';
 
-  /* ============ BRAND ============ */
+  /* ============================================================
+     BRAND + GOOGLE CONFIG
+     Replace GOOGLE_CLIENT_ID with your real OAuth Client ID:
+     Google Cloud Console -> APIs & Services -> Credentials
+     -> OAuth 2.0 Client ID (Web application)
+     Add your site + http://localhost as Authorized JavaScript origins.
+     Until replaced, the account drawer uses Demo mode.
+  ============================================================ */
   const BRAND = 'My Mystery';
   const INSTAGRAM = 'https://www.instagram.com/my_mystery.in/';
+  const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
+
+  const STORAGE_USER = 'mm_user';
+  const STORAGE_PROFILE = 'mm_profile';
+
   document.querySelectorAll('[data-brand]').forEach(function (el) { el.textContent = BRAND; });
   document.title = BRAND + ' — Modern Indian Jewellery';
+
+  /* ============ HELPERS ============ */
+  function loadJSON(key) {
+    try { return JSON.parse(localStorage.getItem(key)); }
+    catch (e) { return null; }
+  }
+  function saveJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); }
+    catch (e) {}
+  }
+  function money(n) { return '$' + n.toFixed(2); }
+
+  function getInitials(name) {
+    return (name || 'MM').trim().split(/\s+/).slice(0, 2)
+      .map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+  }
+
+  var toastEl = null, toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'toast';
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
+  }
 
   /* ============ DATA ============ */
   var IMG = 'https://images.unsplash.com/';
@@ -672,8 +922,6 @@ footer ul a:hover{color:#fff}
   ];
 
   /* ============ RENDER PRODUCTS ============ */
-  function money(n) { return '$' + n.toFixed(2); }
-
   function cardHTML(p) {
     var price = p.compare
       ? '<s>' + money(p.compare) + '</s> ' + money(p.price) + ' USD'
@@ -698,6 +946,274 @@ footer ul a:hover{color:#fff}
   }
   renderGrid(document.getElementById('bestGrid'), BEST);
   renderGrid(document.getElementById('charmGrid'), CHARMS);
+
+  /* ============ ACCOUNT STATE ============ */
+  var currentUser = loadJSON(STORAGE_USER) || null;
+  var profile = loadJSON(STORAGE_PROFILE) || {};
+
+  var accountEl = document.getElementById('account');
+  var accountOverlay = document.getElementById('accountOverlay');
+  var authView = document.getElementById('authView');
+  var profileView = document.getElementById('profileView');
+  var profileForm = document.getElementById('profileForm');
+  var savedMsg = document.getElementById('savedMsg');
+
+  function renderAvatar(el, user) {
+    if (!el || !user) return;
+    el.innerHTML = '';
+    if (user.picture) {
+      var img = document.createElement('img');
+      img.src = user.picture;
+      img.alt = '';
+      img.addEventListener('error', function () {
+        el.textContent = getInitials(user.name);
+      });
+      el.appendChild(img);
+    } else {
+      el.textContent = getInitials(user.name);
+    }
+  }
+
+  function updateHeaderAccount() {
+    var avatarMini = document.querySelector('[data-account-avatar]');
+    var icon = document.querySelector('.account-btn .account-icon');
+    if (!avatarMini || !icon) return;
+    if (currentUser) {
+      icon.hidden = true;
+      avatarMini.hidden = false;
+      renderAvatar(avatarMini, currentUser);
+    } else {
+      icon.hidden = false;
+      avatarMini.hidden = true;
+      avatarMini.innerHTML = '';
+    }
+  }
+
+  function fillProfileForm() {
+    if (!profileForm || !currentUser) return;
+    var p = profile || {};
+    var e = profileForm.elements;
+    e.fullName.value = p.fullName || currentUser.name || '';
+    e.email.value = currentUser.email || '';
+    e.phone.value = p.phone || '';
+    e.dob.value = p.dob || '';
+    e.address1.value = p.address1 || '';
+    e.address2.value = p.address2 || '';
+    e.city.value = p.city || '';
+    e.state.value = p.state || '';
+    e.pincode.value = p.pincode || '';
+    e.country.value = p.country || 'India';
+    e.ringSize.value = p.ringSize || '';
+    e.finish.value = p.finish || '';
+    e.notes.value = p.notes || '';
+    e.giftWrap.checked = !!p.giftWrap;
+    e.whatsapp.checked = p.whatsapp !== undefined ? !!p.whatsapp : true;
+  }
+
+  function renderAccount() {
+    if (!authView || !profileView) return;
+    if (currentUser) {
+      authView.hidden = true;
+      profileView.hidden = false;
+
+      renderAvatar(document.getElementById('userAvatar'), currentUser);
+      document.getElementById('userName').textContent = currentUser.name || 'My Mystery Member';
+      document.getElementById('userEmail').textContent = currentUser.email || '';
+
+      fillProfileForm();
+    } else {
+      authView.hidden = false;
+      profileView.hidden = true;
+    }
+    updateHeaderAccount();
+  }
+
+  function syncBodyLock() {
+    var cartEl = document.getElementById('cart');
+    var anyOpen = (cartEl && cartEl.classList.contains('open')) ||
+                  (accountEl && accountEl.classList.contains('open'));
+    document.body.classList.toggle('locked', !!anyOpen);
+  }
+
+  function openAccount() {
+    closeCart();
+    renderAccount();
+    accountEl.classList.add('open');
+    accountOverlay.classList.add('open');
+    accountEl.setAttribute('aria-hidden', 'false');
+    syncBodyLock();
+  }
+
+  function closeAccount() {
+    if (!accountEl) return;
+    accountEl.classList.remove('open');
+    accountOverlay.classList.remove('open');
+    accountEl.setAttribute('aria-hidden', 'true');
+    syncBodyLock();
+  }
+
+  function signInUser(user) {
+    currentUser = {
+      name: user.name || 'My Mystery Member',
+      email: user.email || '',
+      picture: user.picture || '',
+      sub: user.sub || ('local-' + Date.now())
+    };
+    saveJSON(STORAGE_USER, currentUser);
+
+    profile = loadJSON(STORAGE_PROFILE) || {};
+    if (!profile.fullName) profile.fullName = currentUser.name;
+
+    renderAccount();
+    openAccount();
+    showToast('Signed in as ' + currentUser.email);
+  }
+
+  function signOut() {
+    currentUser = null;
+    localStorage.removeItem(STORAGE_USER);
+    if (window.google && google.accounts && google.accounts.id) {
+      try { google.accounts.id.disableAutoSelect(); } catch (err) {}
+    }
+    renderAccount();
+    showToast('Signed out');
+  }
+
+  /* ============ GOOGLE SIGN-IN ============ */
+  function decodeJwt(token) {
+    var parts = token.split('.');
+    if (parts.length < 2) throw new Error('Invalid token');
+    var base64Url = parts[1];
+    var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    while (base64.length % 4) base64 += '=';
+    var json = decodeURIComponent(
+      atob(base64).split('').map(function (c) {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join('')
+    );
+    return JSON.parse(json);
+  }
+
+  function handleGoogleCredential(response) {
+    try {
+      var payload = decodeJwt(response.credential);
+      signInUser({
+        name: payload.name,
+        email: payload.email,
+        picture: payload.picture,
+        sub: payload.sub
+      });
+    } catch (err) {
+      showToast('Google sign-in failed');
+    }
+  }
+
+  function initGoogleAuth() {
+    var gWrap = document.getElementById('googleBtn');
+    var demoBtn = document.getElementById('demoLoginBtn');
+    var note = document.getElementById('googleConfigNote');
+    if (!gWrap || !demoBtn || !note) return;
+
+    var configured = GOOGLE_CLIENT_ID && GOOGLE_CLIENT_ID.indexOf('YOUR_') !== 0;
+
+    if (!configured) {
+      gWrap.innerHTML = '';
+      demoBtn.hidden = false;
+      note.textContent = 'Demo mode active. Paste your Google OAuth Client ID into GOOGLE_CLIENT_ID in the script to enable real Google sign-in.';
+      return;
+    }
+
+    function tryInit() {
+      if (!window.google || !google.accounts || !google.accounts.id) return false;
+
+      google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: handleGoogleCredential,
+        auto_select: false
+      });
+
+      var width = Math.max(200, Math.min(360, gWrap.clientWidth || 320));
+      google.accounts.id.renderButton(gWrap, {
+        theme: 'outline',
+        size: 'large',
+        width: width,
+        text: 'continue_with',
+        shape: 'rectangular'
+      });
+
+      demoBtn.hidden = true;
+      note.textContent = 'Secure sign-in via Google. Profile details are saved locally in this browser demo.';
+      return true;
+    }
+
+    if (tryInit()) return;
+
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      if (tryInit() || tries > 40) {
+        clearInterval(timer);
+        if (tries > 40 && !gWrap.innerHTML) {
+          demoBtn.hidden = false;
+          note.textContent = 'Could not load Google sign-in. Check your connection or Client ID.';
+        }
+      }
+    }, 250);
+  }
+
+  /* ============ PROFILE FORM ============ */
+  if (profileForm) {
+    profileForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      var el = profileForm.elements;
+      profile = profile || {};
+      profile.fullName = el.fullName.value.trim() || currentUser.name;
+      profile.phone = el.phone.value.trim();
+      profile.dob = el.dob.value;
+      profile.address1 = el.address1.value.trim();
+      profile.address2 = el.address2.value.trim();
+      profile.city = el.city.value.trim();
+      profile.state = el.state.value.trim();
+      profile.pincode = el.pincode.value.trim();
+      profile.country = el.country.value.trim() || 'India';
+      profile.ringSize = el.ringSize.value;
+      profile.finish = el.finish.value;
+      profile.notes = el.notes.value.trim();
+      profile.giftWrap = el.giftWrap.checked;
+      profile.whatsapp = el.whatsapp.checked;
+      profile.email = currentUser.email;
+
+      saveJSON(STORAGE_PROFILE, profile);
+
+      currentUser.name = profile.fullName;
+      saveJSON(STORAGE_USER, currentUser);
+      renderAccount();
+
+      if (savedMsg) {
+        savedMsg.hidden = false;
+        clearTimeout(savedMsg._t);
+        savedMsg._t = setTimeout(function () { savedMsg.hidden = true; }, 2600);
+      }
+      showToast('Profile details saved');
+    });
+  }
+
+  var signOutBtn = document.getElementById('signOutBtn');
+  if (signOutBtn) signOutBtn.addEventListener('click', signOut);
+
+  var demoLoginBtn = document.getElementById('demoLoginBtn');
+  if (demoLoginBtn) {
+    demoLoginBtn.addEventListener('click', function () {
+      signInUser({
+        name: 'Aanya Sharma',
+        email: 'aanya@example.com',
+        picture: '',
+        sub: 'demo-user'
+      });
+    });
+  }
 
   /* ============ CART ============ */
   var cart = [];
@@ -729,7 +1245,6 @@ footer ul a:hover{color:#fff}
 
   function renderCart() {
     var qty = totalQty();
-
     countEls.forEach(function (el) { el.textContent = qty; });
 
     if (!cart.length) {
@@ -766,17 +1281,19 @@ footer ul a:hover{color:#fff}
   }
 
   function openCart() {
+    closeAccount();
     cartEl.classList.add('open');
     overlay.classList.add('open');
     cartEl.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('locked');
+    syncBodyLock();
   }
 
   function closeCart() {
+    if (!cartEl) return;
     cartEl.classList.remove('open');
     overlay.classList.remove('open');
     cartEl.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('locked');
+    syncBodyLock();
   }
 
   function addToCart(id) {
@@ -788,7 +1305,22 @@ footer ul a:hover{color:#fff}
     openCart();
   }
 
+  /* ============ GLOBAL CLICK ============ */
   document.addEventListener('click', function (e) {
+    var accOpen = e.target.closest('[data-account-open]');
+    if (accOpen) {
+      e.preventDefault();
+      var panel = document.getElementById('mobilePanel');
+      if (panel) panel.classList.remove('open');
+      openAccount();
+      return;
+    }
+
+    if (e.target.closest('[data-account-close]')) {
+      closeAccount();
+      return;
+    }
+
     var addBtn = e.target.closest('[data-add]');
     if (addBtn) { addToCart(addBtn.getAttribute('data-add')); return; }
 
@@ -822,8 +1354,31 @@ footer ul a:hover{color:#fff}
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeCart();
+    if (e.key === 'Escape') {
+      closeCart();
+      closeAccount();
+    }
   });
+
+  /* ============ CHECKOUT BUTTON ============ */
+  var checkoutBtn = document.getElementById('checkoutBtn');
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', function () {
+      if (!currentUser) {
+        closeCart();
+        openAccount();
+        showToast('Sign in with Google to continue');
+        return;
+      }
+      if (!profile || !profile.phone || !profile.address1) {
+        closeCart();
+        openAccount();
+        showToast('Add your phone & address in profile');
+        return;
+      }
+      showToast('Details saved — ready for checkout');
+    });
+  }
 
   /* ============ MOBILE MENU ============ */
   var panel = document.getElementById('mobilePanel');
@@ -874,7 +1429,14 @@ footer ul a:hover{color:#fff}
     });
   }
 
+  /* ============ INIT ============ */
   renderCart();
+  renderAccount();
+  initGoogleAuth();
+
+  window.addEventListener('load', function () {
+    initGoogleAuth();
+  });
 })();
 </script>
 </body>
