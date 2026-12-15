@@ -54,9 +54,9 @@ section{padding:clamp(64px,8vw,110px) 0}
   letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:var(--ink)}
 .brand-sub{display:block;font-family:var(--sans);font-size:7px;letter-spacing:.28em;
   text-indent:.28em;color:var(--muted);margin-top:3px;text-transform:uppercase}
-.foot-brand .brand-lockup{gap:16px}
-.foot-brand .brand-mark{width:72px;height:72px;color:var(--ivory)}
-.foot-brand .brand-word{font-size:24px;color:var(--ivory)}
+.foot-brand .brand-lockup{gap:14px;justify-self:start}
+.foot-brand .brand-mark{width:58px;height:58px;color:var(--ivory)}
+.foot-brand .brand-word{font-size:22px;color:var(--ivory)}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
@@ -89,9 +89,11 @@ section{padding:clamp(64px,8vw,110px) 0}
 .header-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;gap:18px}
 .header-left{display:flex;align-items:center;min-width:0}
 .nav-left{display:flex;align-items:center;gap:20px}
-.nav-left a{font-size:10px;letter-spacing:.17em;text-transform:uppercase;position:relative;padding:4px 0;white-space:nowrap}
-.nav-left a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--ink);transition:width .35s}
-.nav-left a:hover::after{width:100%}
+.nav-left a{font-size:10px;letter-spacing:.17em;text-transform:uppercase;position:relative;padding:4px 0;white-space:nowrap;transition:color .2s}
+.nav-left a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--ink);transition:width .3s ease}
+.nav-left a:hover::after,
+.nav-left a.is-active::after{width:100%}
+.nav-left a.is-active{color:var(--ink)}
 
 .header-actions{display:flex;justify-content:flex-end;align-items:center;gap:2px;min-width:0}
 .icon-btn{width:36px;height:36px;display:grid;place-items:center;position:relative;transition:opacity .25s;flex-shrink:0}
@@ -140,7 +142,7 @@ section{padding:clamp(64px,8vw,110px) 0}
 
 /* ---------- products ---------- */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.card{position:relative}
+.card{position:relative;cursor:pointer}
 .card .media{position:relative;aspect-ratio:4/5;overflow:hidden;
   background:linear-gradient(155deg,#F1E8DC,#DBC8B4 60%,#C9B39B)}
 .card .media img{width:100%;height:100%;object-fit:cover;
@@ -148,8 +150,12 @@ section{padding:clamp(64px,8vw,110px) 0}
 .card:hover .media img{transform:scale(1.05)}
 .badge{position:absolute;top:12px;left:12px;z-index:2;background:rgba(247,242,234,.94);
   padding:6px 10px;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.slide-pill{position:absolute;bottom:12px;left:12px;z-index:2;
+  background:rgba(18,16,14,.72);color:var(--ivory);padding:4px 8px;
+  font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;
+  opacity:0;transition:opacity .25s}
+.card:hover .slide-pill{opacity:1}
 
-/* Wishlist heart pops on hover; stays visible if wished or touch */
 .wish-btn{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border-radius:50%;
   background:rgba(247,242,234,.95);display:grid;place-items:center;
   opacity:0;transform:scale(.55);pointer-events:none;
@@ -240,34 +246,61 @@ section{padding:clamp(64px,8vw,110px) 0}
   border-bottom:1px solid var(--ink);padding-bottom:3px;transition:opacity .25s}
 .ig-inline:hover{opacity:.55}
 
-/* ---------- footer ---------- */
-footer{background:var(--ink);color:var(--ivory);padding:80px 0 30px}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:36px}
-.foot-brand p{margin-top:20px;font-size:13px;line-height:1.7;color:rgba(247,242,234,.6);max-width:30ch}
-.foot-ig{display:inline-flex;align-items:center;gap:8px;margin-top:16px;
-  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);
-  border-bottom:1px solid rgba(224,179,108,.5);padding-bottom:3px;transition:opacity .2s}
+/* ---------- FOOTER ---------- */
+footer{background:var(--ink);color:var(--ivory);padding:72px 0 28px}
+.foot-grid{
+  display:grid;
+  grid-template-columns:1.55fr .85fr .85fr 1.45fr;
+  gap:clamp(24px,4vw,56px);
+  align-items:start;
+}
+.foot-brand .brand-lockup{margin-bottom:16px}
+.foot-brand p{font-size:12.5px;line-height:1.75;color:rgba(247,242,234,.62);max-width:34ch;margin:0 0 18px}
+.foot-ig{display:inline-flex;align-items:center;gap:8px;
+  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);
+  border-bottom:1px solid rgba(224,179,108,.45);padding-bottom:3px;transition:opacity .2s}
 .foot-ig:hover{opacity:.75}
-.foot-ig svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
-footer h4{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-2);margin:0 0 20px}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-footer ul a,footer ul button.foot-link{font-size:13px;color:rgba(247,242,234,.72);transition:color .2s;text-align:left}
-footer ul a:hover,footer ul button.foot-link:hover{color:#fff}
-.foot-insta-link{display:inline-flex;align-items:center;gap:8px}
-.foot-insta-link svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.foot-ig svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6;flex-shrink:0}
 
-.foot-contact-list{display:grid;gap:11px;font-size:13px;color:rgba(247,242,234,.75)}
-.foot-contact-item{display:flex;align-items:flex-start;gap:9px;line-height:1.55}
+footer h4{
+  font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-2);
+  margin:4px 0 18px;line-height:1;
+}
+.foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.foot-col li{line-height:1.4}
+.foot-col a,
+.foot-col button.foot-link{
+  display:inline-block;
+  padding:0;margin:0;border:0;background:none;
+  font-family:var(--sans);font-size:13px;font-weight:400;line-height:1.45;
+  color:rgba(247,242,234,.74);text-align:left;transition:color .2s;
+}
+.foot-col a:hover,
+.foot-col button.foot-link:hover{color:#fff}
+
+.foot-contact{display:grid;gap:13px;margin-top:0}
+.foot-contact-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.5;color:rgba(247,242,234,.76)}
 .foot-contact-item svg{width:14px;height:14px;margin-top:3px;flex-shrink:0;stroke:var(--gold-2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.foot-contact-item a{transition:color .2s}
 .foot-contact-item a:hover{color:#fff}
-.foot-map-link{display:inline-flex;align-items:center;gap:6px;color:var(--gold-2);border-bottom:1px solid rgba(224,179,108,.45);padding-bottom:2px;margin-top:2px}
-.foot-map-link svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.7}
+.foot-address-block{display:flex;flex-direction:column;gap:5px}
+.foot-directions{
+  display:inline-flex;align-items:center;gap:5px;align-self:flex-start;
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2);
+  transition:opacity .2s;
+}
+.foot-directions:hover{opacity:.75}
 
-.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  border-top:1px solid rgba(247,242,234,.15);margin-top:64px;padding-top:24px;
-  font-size:11px;letter-spacing:.06em;color:rgba(247,242,234,.55)}
+.foot-bottom{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  border-top:1px solid rgba(247,242,234,.14);
+  margin-top:56px;padding-top:22px;
+  font-size:10.5px;letter-spacing:.08em;color:rgba(247,242,234,.5);
+}
+.foot-bottom-links{display:flex;align-items:center;gap:18px}
+.foot-bottom-links a:hover{color:rgba(247,242,234,.9)}
 
-/* ---------- shared drawer (cart / wishlist / account) ---------- */
+/* ---------- shared drawer ---------- */
 .cart-overlay,.account-overlay,.wishlist-overlay,.modal-overlay{position:fixed;inset:0;z-index:70;background:rgba(18,16,14,.45);
   opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 .cart-overlay.open,.account-overlay.open,.wishlist-overlay.open,.modal-overlay.open{opacity:1;visibility:visible}
@@ -370,6 +403,81 @@ footer ul a:hover,footer ul button.foot-link:hover{color:#fff}
 .modal-title-row h2{font-family:var(--serif);font-size:28px;font-weight:400}
 .modal-body{padding:20px 22px 24px;overflow-y:auto;flex:1}
 
+/* ---------- PRODUCT DETAIL MODAL ---------- */
+.product-modal{width:min(980px,calc(100% - 32px));max-height:min(92vh,860px);padding:0;overflow:hidden}
+.pm-close{
+  position:absolute;top:12px;right:12px;z-index:5;width:36px;height:36px;border-radius:50%;
+  background:rgba(247,242,234,.94);color:var(--ink);font-size:23px;line-height:1;
+  display:grid;place-items:center;box-shadow:0 3px 12px rgba(0,0,0,.12);transition:background .2s
+}
+.pm-close:hover{background:#fff}
+.pm-grid{display:grid;grid-template-columns:1.05fr .95fr;min-height:0;flex:1;overflow:hidden}
+
+.pm-gallery{position:relative;background:#efe7dc;display:flex;flex-direction:column;min-height:0}
+.pm-stage{position:relative;flex:1;min-height:300px;overflow:hidden;background:linear-gradient(155deg,#F1E8DC,#D3BEA9);display:grid;place-items:center}
+.pm-stage img{width:100%;height:100%;max-height:60vh;object-fit:cover}
+.pm-badge{position:absolute;top:14px;left:14px;z-index:3;background:rgba(247,242,234,.94);
+  padding:6px 10px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.pm-counter{position:absolute;bottom:14px;right:14px;z-index:3;background:rgba(18,16,14,.72);
+  color:var(--ivory);padding:5px 10px;font-size:9px;letter-spacing:.18em}
+.pm-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+  width:38px;height:38px;border-radius:50%;background:rgba(247,242,234,.94);color:var(--ink);
+  display:grid;place-items:center;font-size:20px;line-height:1;
+  box-shadow:0 3px 12px rgba(0,0,0,.14);transition:background .2s,transform .2s
+}
+.pm-arrow:hover{background:#fff;transform:translateY(-50%) scale(1.06)}
+.pm-arrow.prev{left:12px}
+.pm-arrow.next{right:12px}
+.pm-thumbs{display:flex;gap:8px;padding:10px 12px;background:rgba(247,242,234,.92);
+  border-top:1px solid var(--line);overflow-x:auto;flex-shrink:0}
+.pm-thumb{width:58px;height:70px;flex-shrink:0;overflow:hidden;border:1px solid var(--line);
+  opacity:.62;transition:opacity .2s,border-color .2s;background:#e5d8c8;padding:0}
+.pm-thumb img{width:100%;height:100%;object-fit:cover}
+.pm-thumb:hover{opacity:.9}
+.pm-thumb.is-active{opacity:1;border-color:var(--ink)}
+
+/* Secret owner uploader under product slides */
+.pm-owner-bar{
+  border-top:1px dashed rgba(18,16,14,.28);
+  background:linear-gradient(180deg,rgba(232,221,213,.55),rgba(255,255,255,.42));
+  padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex-shrink:0;
+}
+.pm-owner-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.pm-owner-head strong{font-family:var(--serif);font-size:17px;font-weight:500;line-height:1.2}
+.pm-owner-head span{font-size:10.5px;color:var(--muted);line-height:1.4}
+.pm-owner-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pm-owner-bar .ju-btn{padding:9px 12px;font-size:9px;letter-spacing:.16em}
+.pm-owner-bar .ju-btn-outline{padding:8px 11px;font-size:9px;letter-spacing:.14em}
+
+.pm-info{padding:34px 30px 30px;overflow-y:auto;display:flex;flex-direction:column}
+.pm-info .eyebrow{margin-bottom:8px}
+.pm-info h2{font-family:var(--serif);font-size:clamp(28px,3.2vw,38px);line-height:1.06;font-weight:400;margin:0 0 10px;padding-right:34px}
+.pm-note{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 16px}
+.pm-price-row{display:flex;align-items:baseline;gap:10px;margin:0 0 18px}
+.pm-price-row strong{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1}
+.pm-price-row s{font-size:14px;color:var(--muted)}
+.pm-desc{font-size:13.5px;line-height:1.8;color:var(--ink-2);margin:0 0 18px}
+.pm-details{list-style:none;margin:0 0 22px;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:7px}
+.pm-details li{font-size:12px;color:var(--muted);display:flex;gap:8px}
+.pm-details li strong{color:var(--ink);font-weight:500;min-width:88px;letter-spacing:.04em}
+
+.pm-buy-row{display:flex;gap:10px;align-items:stretch;margin-top:auto;margin-bottom:14px}
+.pm-qty{display:flex;align-items:center;border:1px solid var(--line);flex-shrink:0}
+.pm-qty button{width:38px;height:46px;font-size:18px;line-height:1;display:grid;place-items:center;transition:background .2s}
+.pm-qty button:hover{background:rgba(18,16,14,.05)}
+.pm-qty span{min-width:28px;text-align:center;font-size:13px;font-weight:500}
+.pm-actions{display:flex;gap:10px;align-items:stretch;flex:1}
+.pm-add{flex:1}
+.pm-wish{
+  width:48px;border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0;
+  transition:border-color .2s,background .2s
+}
+.pm-wish:hover{border-color:var(--ink);background:rgba(18,16,14,.04)}
+.pm-wish svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.6}
+.pm-wish.is-wish svg{fill:var(--ink)}
+.pm-perks{font-size:10.5px;color:var(--muted);letter-spacing:.03em;line-height:1.6}
+
 /* ---------- search modal ---------- */
 .search-field{flex:1;display:flex;align-items:center;gap:10px}
 .search-field svg{width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:1.5}
@@ -379,7 +487,7 @@ footer ul a:hover,footer ul button.foot-link:hover{color:#fff}
 .search-meta{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
 .search-results{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .s-result{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;
-  padding:12px;border:1px solid var(--line);background:rgba(255,255,255,.35)}
+  padding:12px;border:1px solid var(--line);background:rgba(255,255,255,.35);cursor:pointer}
 .s-result:hover{border-color:var(--ink)}
 .s-thumb{width:64px;height:80px;overflow:hidden;background:linear-gradient(155deg,#F1E8DC,#D3BEA9)}
 .s-thumb img{width:100%;height:100%;object-fit:cover}
@@ -393,7 +501,7 @@ footer ul a:hover,footer ul button.foot-link:hover{color:#fff}
 .s-wish svg{width:14px;height:14px;stroke:var(--ink);fill:none;stroke-width:1.6}
 .s-wish.is-wish svg{fill:var(--ink)}
 
-/* ---------- size guide modal ---------- */
+/* ---------- size guide ---------- */
 .guide-modal{width:min(820px,calc(100% - 32px))}
 .guide-lead{font-size:13px;color:var(--ink-2);line-height:1.7;margin:0 0 22px;max-width:60ch}
 .guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
@@ -464,7 +572,6 @@ footer ul a:hover,footer ul button.foot-link:hover{color:#fff}
 .j-tag{position:absolute;bottom:10px;left:10px;z-index:2;background:rgba(18,16,14,.76);
   color:var(--ivory);padding:5px 9px;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
 
-/* Per-card replace button: ONLY visible to owner */
 .j-replace{
   position:absolute;top:9px;right:9px;z-index:3;
   background:rgba(247,242,234,.94);color:var(--ink);
@@ -530,7 +637,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   .journal-feature{grid-template-columns:1fr}
   .story{grid-template-columns:1fr}
   .story-media{min-height:420px}
-  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:36px}
   .search-results{grid-template-columns:repeat(2,1fr)}
   .guide-grid{grid-template-columns:1fr}
   .journal-grid{grid-template-columns:repeat(2,1fr)}
@@ -550,12 +657,18 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   .jl-inner{grid-template-columns:1fr;max-height:90vh}
   .jl-media{min-height:280px}
   .jl-media img{max-height:40vh}
+  .pm-grid{grid-template-columns:1fr;overflow-y:auto}
+  .pm-stage{min-height:260px}
+  .pm-stage img{max-height:44vh}
+  .pm-info{padding:24px 20px;overflow:visible}
+  .pm-gallery{overflow:visible}
 }
 @media (max-width:680px){
   .grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .card h3{font-size:17px}
   .card .note{font-size:11px}
   .add{transform:none;opacity:1;padding:12px 6px;font-size:9px;left:8px;right:8px;bottom:8px}
+  .slide-pill{display:none}
   .wish-btn{width:32px;height:32px;top:8px;right:8px}
   .wish-btn svg{width:14px;height:14px}
   .cat-text{padding:20px 16px}
@@ -567,12 +680,10 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   .stat strong{font-size:34px}
   .sec-head{flex-direction:column;align-items:flex-start;gap:14px}
   .announce{font-size:9px;letter-spacing:.16em;gap:10px}
-  .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
-  .foot-brand{grid-column:1/-1}
-  .brand-mark{width:34px;height:34px}
-  .brand-word{font-size:13px;letter-spacing:.14em;text-indent:.14em}
-  .foot-brand .brand-mark{width:58px;height:58px}
+  .foot-grid{grid-template-columns:1fr;gap:32px}
+  .foot-brand .brand-mark{width:52px;height:52px}
   .foot-brand .brand-word{font-size:20px}
+  .foot-bottom{flex-direction:column;align-items:flex-start;gap:10px}
   .header-actions{gap:0}
   .icon-btn{width:30px;height:30px}
   .icon-btn svg{width:17px;height:17px}
@@ -583,6 +694,27 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   .jl-content{padding:24px 20px}
   .jl-content h3{font-size:28px}
   .j-replace{opacity:1;transform:none}
+  .brand-mark{width:34px;height:34px}
+  .brand-word{font-size:13px;letter-spacing:.14em;text-indent:.14em}
+  .pm-buy-row{flex-wrap:wrap}
+  .pm-actions{width:100%}
+}
+@media (max-width:640px){
+  .site-header .container{padding-left:14px;padding-right:14px}
+  .header-inner{grid-template-columns:auto 1fr auto;height:60px;gap:6px}
+  .header-left{min-width:0}
+  .brand-lockup{justify-self:center;min-width:0;gap:0}
+  .brand-word,.brand-sub{display:none!important}
+  .brand-mark{width:36px;height:36px}
+  .header-actions{gap:0;justify-content:flex-end}
+  .icon-btn{width:31px;height:31px}
+  .icon-btn svg{width:17px;height:17px}
+  .menu-btn{width:31px;height:31px}
+}
+@media (max-width:380px){
+  .icon-btn,.menu-btn{width:28px;height:28px}
+  .icon-btn svg{width:16px;height:16px}
+  .brand-mark{width:34px;height:34px}
 }
 @media (max-width:390px){
   .brand-word{display:none}
@@ -644,11 +776,11 @@ body:not(.owner-mode) .j-replace{display:none!important;}
         <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <nav class="nav-left" aria-label="Primary">
-        <a href="#shop">Shop</a>
-        <a href="#collections">Collections</a>
-        <a href="#journal" data-journal-open>Mini Journal</a>
-        <a href="#gifting">Gifting</a>
-        <a href="#story">Our Story</a>
+        <a href="#shop" data-nav-section="shop">Shop</a>
+        <a href="#collections" data-nav-section="collections">Collections</a>
+        <a href="#journal" data-nav-section="journal" data-journal-open>Mini Journal</a>
+        <a href="#gifting" data-nav-section="gifting">Gifting</a>
+        <a href="#story" data-nav-section="story">Our Story</a>
       </nav>
     </div>
 
@@ -663,7 +795,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
       </span>
     </a>
 
-    <!-- RIGHT-SIDE ACTIONS: Search -> Wishlist -> Cart -> Insta -> Profile -->
+    <!-- RIGHT-SIDE ACTIONS -->
     <div class="header-actions">
       <button class="icon-btn" type="button" data-search-open aria-label="Search">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
@@ -930,7 +1062,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
         </a>
       </div>
 
-      <div>
+      <div class="foot-col">
         <h4>Shop</h4>
         <ul>
           <li><a href="#shop">New arrivals</a></li>
@@ -941,7 +1073,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
         </ul>
       </div>
 
-      <div>
+      <div class="foot-col">
         <h4>Help</h4>
         <ul>
           <li><a href="#">Shipping</a></li>
@@ -951,9 +1083,9 @@ body:not(.owner-mode) .j-replace{display:none!important;}
         </ul>
       </div>
 
-      <div>
+      <div class="foot-col">
         <h4>Contact</h4>
-        <div class="foot-contact-list">
+        <div class="foot-contact">
           <div class="foot-contact-item">
             <svg viewBox="0 0 24 24"><use href="#ico-mail"/></svg>
             <a href="mailto:mymystery@gmail.com">mymystery@gmail.com</a>
@@ -964,17 +1096,15 @@ body:not(.owner-mode) .j-replace{display:none!important;}
           </div>
           <div class="foot-contact-item">
             <svg viewBox="0 0 24 24"><use href="#ico-map"/></svg>
-            <div>
+            <div class="foot-address-block">
               <a href="https://www.google.com/maps/search/?api=1&query=%23360%2C%201st%20floor%2C%2013th%20A%20Main%20A%20Sector%2C%20Yelahanka%20New%20Town%2C%20Bangalore%20-%20560064"
                  target="_blank" rel="noopener noreferrer">
-                #360, 1st floor, 13th A Main A Sector, Yelahanka New Town, Bangalore - 560064
+                #360, 1st floor, 13th A Main A Sector, Yelahanka New Town, Bangalore – 560064
               </a>
-              <br>
-              <a class="foot-map-link"
+              <a class="foot-directions"
                  href="https://www.google.com/maps/search/?api=1&query=%23360%2C%201st%20floor%2C%2013th%20A%20Main%20A%20Sector%2C%20Yelahanka%20New%20Town%2C%20Bangalore%20-%20560064"
                  target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24"><use href="#ico-map"/></svg>
-                Open in Google Maps
+                Get directions ↗
               </a>
             </div>
           </div>
@@ -984,7 +1114,11 @@ body:not(.owner-mode) .j-replace{display:none!important;}
 
     <div class="foot-bottom">
       <span>© 2026 <span data-brand>My Mystery</span>. All rights reserved.</span>
-      <span>Terms · Privacy · Shipping</span>
+      <div class="foot-bottom-links">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Shipping</a>
+      </div>
     </div>
   </div>
 </footer>
@@ -1177,6 +1311,71 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   </div>
 </aside>
 
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="productOverlay" data-product-close></div>
+<div class="modal product-modal" id="productModal" role="dialog" aria-modal="true" aria-label="Product details">
+  <button class="pm-close" type="button" data-product-close aria-label="Close product">×</button>
+  <div class="pm-grid">
+    <div class="pm-gallery">
+      <div class="pm-stage">
+        <span class="pm-badge" id="pmBadge" hidden></span>
+        <img id="pmMainImg" src="" alt="">
+        <button class="pm-arrow prev" type="button" id="pmPrev" aria-label="Previous photo">‹</button>
+        <button class="pm-arrow next" type="button" id="pmNext" aria-label="Next photo">›</button>
+        <span class="pm-counter" id="pmCounter">1 / 4</span>
+      </div>
+      <div class="pm-thumbs" id="pmThumbs"></div>
+
+      <!-- SECRET OWNER UPLOADER FOR ALL 4 SLIDES (hidden unless owner mode) -->
+      <div class="pm-owner-bar" id="pmOwnerBar" hidden>
+        <div class="pm-owner-head">
+          <strong>Owner slide uploader (private)</strong>
+          <span id="pmOwnerStatus">Upload up to 4 photos for this piece.</span>
+        </div>
+        <div class="pm-owner-actions">
+          <button type="button" class="ju-btn" id="pmPickAllBtn">Choose 4 Photos</button>
+          <button type="button" class="ju-btn-outline" id="pmReplaceSlideBtn">Replace Slide <span id="pmReplaceNum">1</span></button>
+          <button type="button" class="ju-btn-outline" id="pmResetSlidesBtn" hidden>Reset Slides</button>
+          <input type="file" id="pmFilesInput" accept="image/*" multiple hidden>
+          <input type="file" id="pmSingleInput" accept="image/*" hidden>
+        </div>
+      </div>
+    </div>
+
+    <div class="pm-info">
+      <p class="eyebrow" id="pmCategory">My Mystery</p>
+      <h2 id="pmTitle">Piece title</h2>
+      <p class="pm-note" id="pmNote"></p>
+
+      <div class="pm-price-row">
+        <strong id="pmPrice">$0.00 USD</strong>
+        <s id="pmCompare" hidden></s>
+      </div>
+
+      <p class="pm-desc" id="pmDesc"></p>
+
+      <ul class="pm-details" id="pmDetails"></ul>
+
+      <div class="pm-buy-row">
+        <div class="pm-qty" aria-label="Quantity">
+          <button type="button" id="pmQtyMinus" aria-label="Decrease quantity">−</button>
+          <span id="pmQtyVal">1</span>
+          <button type="button" id="pmQtyPlus" aria-label="Increase quantity">+</button>
+        </div>
+
+        <div class="pm-actions">
+          <button type="button" class="btn btn-solid pm-add" id="pmAddToBag">Add to bag</button>
+          <button type="button" class="pm-wish" id="pmWishBtn" data-wish-toggle="" aria-label="Add to wishlist">
+            <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.5-7.5 10.2-7.5 10.2z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <p class="pm-perks">Hand-finished in India · Boxed &amp; gift-ready · Complimentary shipping over $200</p>
+    </div>
+  </div>
+</div>
+
 <!-- SEARCH MODAL -->
 <div class="modal-overlay" id="searchOverlay" data-search-close></div>
 <div class="modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search products">
@@ -1301,7 +1500,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
         <div class="contact-ico"><svg viewBox="0 0 24 24"><use href="#ico-map"/></svg></div>
         <div>
           <small>Studio Address</small>
-          <strong>#360, 1st floor, 13th A Main A Sector, Yelahanka New Town, Bangalore - 560064</strong>
+          <strong>#360, 1st floor, 13th A Main A Sector, Yelahanka New Town, Bangalore – 560064</strong>
           <br>
           <a class="map-btn"
              href="https://www.google.com/maps/search/?api=1&query=%23360%2C%201st%20floor%2C%2013th%20A%20Main%20A%20Sector%2C%20Yelahanka%20New%20Town%2C%20Bangalore%20-%20560064"
@@ -1387,13 +1586,6 @@ body:not(.owner-mode) .j-replace{display:none!important;}
 (function () {
   'use strict';
 
-  /* ============================================================
-     BRAND + GOOGLE CONFIG + OWNER SECRET
-     To show uploader:
-       - add ?owner=1 to the URL, OR
-       - press Shift+Alt+E (or Ctrl+Shift+M), OR
-       - triple-click the "My Mystery Mini Journal" title.
-  ============================================================ */
   const BRAND = 'My Mystery';
   const INSTAGRAM = 'https://www.instagram.com/my_mystery.in/';
   const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
@@ -1402,6 +1594,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   const STORAGE_PROFILE = 'mm_profile';
   const STORAGE_WISHLIST = 'mm_wishlist';
   const STORAGE_JOURNAL_PHOTOS = 'mm_journal_photos_v1';
+  const STORAGE_PRODUCT_PHOTOS = 'mm_product_photos_v1';
   const STORAGE_OWNER = 'mm_owner_mode';
 
   document.querySelectorAll('[data-brand]').forEach(function (el) { el.textContent = BRAND; });
@@ -1436,6 +1629,64 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
   }
 
+  /* ============ INDEXEDDB FOR PRODUCT SLIDES ============ */
+  var imageDBPromise = null;
+  function getImageDB() {
+    if (!('indexedDB' in window)) return Promise.resolve(null);
+    if (imageDBPromise) return imageDBPromise;
+    imageDBPromise = new Promise(function (resolve) {
+      try {
+        var req = indexedDB.open('mm_studio_images', 1);
+        req.onupgradeneeded = function () {
+          var db = req.result;
+          if (!db.objectStoreNames.contains('images')) db.createObjectStore('images');
+        };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+    return imageDBPromise;
+  }
+
+  function idbGetProductPhotos() {
+    return getImageDB().then(function (db) {
+      if (!db) return {};
+      return new Promise(function (resolve) {
+        try {
+          var tx = db.transaction('images', 'readonly');
+          var store = tx.objectStore('images');
+          var out = {};
+          var req = store.openCursor();
+          req.onsuccess = function () {
+            var cur = req.result;
+            if (cur) {
+              var k = String(cur.key);
+              if (k.indexOf('product:') === 0) out[k.slice(8)] = cur.value;
+              cur.continue();
+            } else resolve(out);
+          };
+          req.onerror = function () { resolve({}); };
+        } catch (e) { resolve({}); }
+      });
+    }).catch(function () { return {}; });
+  }
+
+  function idbSetProductPhotos(id, arr) {
+    return getImageDB().then(function (db) {
+      if (!db) return false;
+      return new Promise(function (resolve) {
+        try {
+          var tx = db.transaction('images', 'readwrite');
+          var store = tx.objectStore('images');
+          if (arr && arr.length) store.put(arr, 'product:' + id);
+          else store.delete('product:' + id);
+          tx.oncomplete = function () { resolve(true); };
+          tx.onerror = function () { resolve(false); };
+        } catch (e) { resolve(false); }
+      });
+    }).catch(function () { return false; });
+  }
+
   /* ============ SECRET OWNER MODE ============ */
   var ownerMode = false;
 
@@ -1443,18 +1694,11 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     try {
       var params = new URLSearchParams(window.location.search);
       var hash = (window.location.hash || '').toLowerCase();
-
       if (params.get('owner') === '1' || params.get('owner') === 'true' ||
           params.get('studio') === '1' || params.get('edit') === '1' ||
-          params.get('admin') === '1') {
-        return true;
-      }
-      if (params.get('key') === 'mymystery' || params.get('key') === 'mymystery2026') {
-        return true;
-      }
-      if (hash === '#owner' || hash === '#studio' || hash === '#edit' || hash === '#admin') {
-        return true;
-      }
+          params.get('admin') === '1') return true;
+      if (params.get('key') === 'mymystery' || params.get('key') === 'mymystery2026') return true;
+      if (hash === '#owner' || hash === '#studio' || hash === '#edit' || hash === '#admin') return true;
     } catch (e) {}
     return false;
   }
@@ -1463,7 +1707,6 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     var urlOwner = detectOwnerFromURL();
     var savedOwner = false;
     try { savedOwner = localStorage.getItem(STORAGE_OWNER) === '1'; } catch (e) {}
-
     ownerMode = urlOwner || savedOwner;
     if (urlOwner) {
       try { localStorage.setItem(STORAGE_OWNER, '1'); } catch (e) {}
@@ -1488,29 +1731,321 @@ body:not(.owner-mode) .j-replace{display:none!important;}
       showToast(ownerMode ? 'Owner uploader unlocked' : 'Owner uploader hidden');
     }
     if (journalGrid) renderJournal(activeJournalFilter);
+    if (document.getElementById('bestGrid')) renderGrid(document.getElementById('bestGrid'), BEST);
+    if (document.getElementById('charmGrid')) renderGrid(document.getElementById('charmGrid'), CHARMS);
     updateJournalUploadStatus();
+    if (productModal && productModal.classList.contains('open') && currentProduct) {
+      renderProductSlides();
+      updatePmOwnerUI();
+    } else {
+      var bar = document.getElementById('pmOwnerBar');
+      if (bar) bar.hidden = !ownerMode;
+    }
   }
 
-  /* ============ DATA ============ */
+  /* ============ IMAGE DATA ============ */
   var IMG = 'https://images.unsplash.com/';
   var Q = '?auto=format&fit=crop&w=900&q=80';
+  function U(id, w) { return IMG + id + '?auto=format&fit=crop&w=' + (w || 900) + '&q=80'; }
 
+  /* ============ JEWELLERY CATALOG (18 pieces, 4 slides each) ============ */
   var BEST = [
-    { id: 'sitara',   title: 'Sitara Mirror-Polki Maang Tikka', note: 'A crown of tiny mirrors', price: 64,  badge: 'New',      img: IMG + 'photo-1617038220319-276d3cfab638' + Q },
-    { id: 'kamal',    title: 'Kamal Polki Necklace',            note: 'Lotus, set in gold',       price: 80,  img: IMG + 'photo-1605100804763-247f67b3557e' + Q },
-    { id: 'devika',   title: 'Devika Charm Bangle',             note: 'Stack it or solo it',      price: 97,  badge: 'Bestseller', img: IMG + 'photo-1573408301185-9146fe634ad0' + Q },
-    { id: 'chaandni', title: 'Chaandni Maang Teeka',            note: 'Moonlight, in pearls',     price: 56,  img: IMG + 'photo-1535632066927-ab7c9ab60908' + Q },
-    { id: 'heirloom', title: 'Heirloom Filigree Studs',         note: 'Delicate, everyday, gold',  price: 53,  img: IMG + 'photo-1620656798579-1984d9e87df7' + Q },
-    { id: 'meerut',   title: 'Meerut Jhumkas with Pearl Strings', note: 'Featherlight, all evening', price: 85, badge: 'New', img: IMG + 'photo-1631982690223-8aa4be0a2497' + Q },
-    { id: 'saanjh',   title: 'Saanjh Layered Necklace',         note: 'Two chains, one story',    price: 66,  compare: 78, img: IMG + 'photo-1584302179602-e4c3d3fd629d' + Q },
-    { id: 'mor',      title: 'Mor Choker Necklace',             note: 'A statement, not a shout', price: 146, img: IMG + 'photo-1608042314453-ae338d80c427' + Q }
+    {
+      id: 'crimson-heart-hoops',
+      journalIdx: 0,
+      title: 'Crimson Enamel Heart Hoops',
+      note: 'Deep ruby enamel hearts suspended from slim gold hoops',
+      price: 68,
+      badge: 'New',
+      category: 'Ear Stories',
+      desc: 'Hand-poured crimson enamel hearts framed in softly undulating gold bezels, hung from open everyday hoops. Light enough for a white shirt and denim, bold enough for evenings.',
+      details: ['Finish: 18k Gold Plated', 'Enamel: Hand-poured Ruby', 'Closure: Secure Post & Butterfly', 'Length: 42 mm drop'],
+      slides: [
+        ['journal-1.jpg', U('photo-1535632066927-ab7c9ab60908')],
+        [U('photo-1617038220319-276d3cfab638'), U('photo-1617038220319-276d3cfab638')],
+        [U('photo-1620656798579-1984d9e87df7'), U('photo-1620656798579-1984d9e87df7')],
+        [U('photo-1515562141207-7a88fb7ce338', 1200), U('photo-1515562141207-7a88fb7ce338', 1200)]
+      ]
+    },
+    {
+      id: 'hummingbird-chain-earrings',
+      journalIdx: 1,
+      title: 'Jewelled Hummingbird Chain Earrings',
+      note: 'Sculpted gold birds with ruby & teal stones on fine chain drops',
+      price: 74,
+      badge: 'Bestseller',
+      category: 'Ear Stories',
+      desc: 'Each hummingbird is cast in gold tone with spread wings, a faceted ruby-red teardrop at its centre, and tiny teal stones along the crest — suspended on whisper-fine chains that flutter as you move.',
+      details: ['Finish: Antique Gold Tone', 'Stones: Ruby & Teal Crystal', 'Closure: Post Back', 'Drop: 58 mm'],
+      slides: [
+        ['journal-2.jpg', U('photo-1631982690223-8aa4be0a2497')],
+        [U('photo-1605100804763-247f67b3557e'), U('photo-1605100804763-247f67b3557e')],
+        [U('photo-1599643478518-a784e5dc4c8f'), U('photo-1599643478518-a784e5dc4c8f')],
+        [U('photo-1573408301185-9146fe634ad0'), U('photo-1573408301185-9146fe634ad0')]
+      ]
+    },
+    {
+      id: 'crystal-butterfly-studs',
+      journalIdx: 2,
+      title: 'Crystal Pavé Butterfly Studs',
+      note: 'Silver-tone butterflies encrusted with clear pavé stones',
+      price: 54,
+      category: 'Ear Stories',
+      desc: 'A classic silhouette reworked for evening light. Rows of sparkling rhinestones cover every wing, framed in polished silver tone with clean stud backs.',
+      details: ['Finish: Polished Silver Tone', 'Stones: Pavé Crystal', 'Closure: Stud Back', 'Width: 22 mm'],
+      slides: [
+        ['journal-3.jpg', U('photo-1620656798579-1984d9e87df7')],
+        [U('photo-1584302179602-e4c3d3fd629d'), U('photo-1584302179602-e4c3d3fd629d')],
+        [U('photo-1608042314453-ae338d80c427'), U('photo-1608042314453-ae338d80c427')],
+        [U('photo-1617038220319-276d3cfab638'), U('photo-1617038220319-276d3cfab638')]
+      ]
+    },
+    {
+      id: 'tulip-bud-earrings',
+      journalIdx: 4,
+      title: 'Tulip Bud Drop Earrings',
+      note: 'Folded pink petals & forest-green stems on slim gold wire',
+      price: 62,
+      badge: 'New',
+      category: 'Ear Stories',
+      desc: 'Inspired by closed tulip buds in a spring garden. Hand-shaped pink enamel petals sit under dark green caps, suspended from sculptural gold wire ear hooks.',
+      details: ['Finish: Gold Wire', 'Enamel: Hand-painted Pink & Green', 'Closure: Fishhook', 'Drop: 36 mm'],
+      slides: [
+        ['journal-5.jpg', U('photo-1599643478518-a784e5dc4c8f')],
+        [U('photo-1601121141461-9d6647bca1ed'), U('photo-1601121141461-9d6647bca1ed')],
+        [U('photo-1611591437281-460bfbe1220a'), U('photo-1611591437281-460bfbe1220a')],
+        [U('photo-1602173574767-37ac01994b2a'), U('photo-1602173574767-37ac01994b2a')]
+      ]
+    },
+    {
+      id: 'azure-rose-studs',
+      journalIdx: 7,
+      title: 'Azure Rose Square Studs',
+      note: 'Deep blue & teal sculpted rose enamel in matte gold bezels',
+      price: 58,
+      category: 'Ear Stories',
+      desc: 'Soft cushion-square studs with a swirling rose motif painted in layered cobalt and teal. The brushed gold bezel gives them a vintage, collectible feel.',
+      details: ['Finish: Matte Gold Bezel', 'Enamel: Cobalt & Teal', 'Closure: Stud Back', 'Size: 15 × 15 mm'],
+      slides: [
+        ['journal-8.jpg', U('photo-1601121141461-9d6647bca1ed')],
+        [U('photo-1515562141207-7a88fb7ce338', 1200), U('photo-1515562141207-7a88fb7ce338', 1200)],
+        [U('photo-1573408301185-9146fe634ad0'), U('photo-1573408301185-9146fe634ad0')],
+        [U('photo-1620656798579-1984d9e87df7'), U('photo-1620656798579-1984d9e87df7')]
+      ]
+    },
+    {
+      id: 'emerald-cube-hoops',
+      journalIdx: 11,
+      title: 'Emerald Cube Huggie Hoops',
+      note: 'Faceted emerald-green square stones in caged gold huggy hoops',
+      price: 72,
+      badge: 'Bestseller',
+      category: 'Ear Stories',
+      desc: 'A jewel-box green set inside open gold prongs on easy hinged leverback hoops. The faceted cube catches light from every angle while the huggy silhouette stays secure.',
+      details: ['Finish: Gold Tone', 'Stone: Faceted Emerald Crystal', 'Closure: Hinged Leverback', 'Hoop: 14 mm'],
+      slides: [
+        ['journal-12.jpg', U('photo-1608042314453-ae338d80c427')],
+        [U('photo-1611652022419-a9419f74343d'), U('photo-1611652022419-a9419f74343d')],
+        [U('photo-1599643478518-a784e5dc4c8f'), U('photo-1599643478518-a784e5dc4c8f')],
+        [U('photo-1620656798579-1984d9e87df7'), U('photo-1620656798579-1984d9e87df7')]
+      ]
+    },
+    {
+      id: 'sunburst-coin-necklace',
+      journalIdx: 9,
+      title: 'Sunburst Coin & Rainbow Drops',
+      note: 'Embossed gold sunburst medallion with central crystal',
+      price: 112,
+      compare: 128,
+      badge: 'Bestseller',
+      category: 'Necklaces',
+      desc: 'A large hammered gold-toned medallion with radiating petal motifs, granulated dots and a faceted clear crystal at the centre — shown layered with the rainbow teardrop chain.',
+      details: ['Finish: Antique Gold', 'Pendant: 34 mm Sunburst', 'Chain: 20 in + extender', 'Centre: Clear Crystal'],
+      slides: [
+        ['journal-10.jpg', U('photo-1599643478518-a784e5dc4c8f')],
+        ['journal-6.jpg', U('photo-1611591437281-460bfbe1220a')],
+        [U('photo-1584302179602-e4c3d3fd629d'), U('photo-1584302179602-e4c3d3fd629d')],
+        [U('photo-1515562141207-7a88fb7ce338', 1200), U('photo-1515562141207-7a88fb7ce338', 1200)]
+      ]
+    },
+    {
+      id: 'crystal-lattice-necklace',
+      journalIdx: 6,
+      title: 'Crystal Lattice Statement Necklace',
+      note: 'Geometric silver filigree set with sparkling stones',
+      price: 138,
+      category: 'Necklaces',
+      desc: 'A long lattice of silver-tone filigree, densely set with clear crystal stones forming diamond and scroll motifs that taper to a pointed drop.',
+      details: ['Finish: Silver Tone', 'Stones: Clear Crystal', 'Length: 18–22 in', 'Drop: 95 mm'],
+      slides: [
+        ['journal-7.jpg', U('photo-1584302179602-e4c3d3fd629d')],
+        [U('photo-1599643478518-a784e5dc4c8f'), U('photo-1599643478518-a784e5dc4c8f')],
+        [U('photo-1515562141207-7a88fb7ce338', 1200), U('photo-1515562141207-7a88fb7ce338', 1200)],
+        [U('photo-1617038220319-276d3cfab638'), U('photo-1617038220319-276d3cfab638')]
+      ]
+    },
+    {
+      id: 'rainbow-teardrop-chain',
+      journalIdx: 5,
+      title: 'Rainbow Teardrop Charm Chain',
+      note: 'Translucent yellow, green & blue drops with coin discs',
+      price: 86,
+      category: 'Necklaces',
+      desc: 'A cascade of translucent enamel teardrops — lemon, emerald and sky blue — linked along fine gold chain with flat brushed coin charms catching the light.',
+      details: ['Finish: Gold Chain', 'Enamel: Yellow, Green, Blue', 'Length: 17–20 in adjustable', 'Charms: Teardrops & Coins'],
+      slides: [
+        ['journal-6.jpg', U('photo-1611591437281-460bfbe1220a')],
+        ['journal-9.jpg', U('photo-1605100804763-247f67b3557e')],
+        ['journal-10.jpg', U('photo-1599643478518-a784e5dc4c8f')],
+        [U('photo-1573408301185-9146fe634ad0'), U('photo-1573408301185-9146fe634ad0')]
+      ]
+    },
+    {
+      id: 'sitara-maang-tikka',
+      title: 'Sitara Mirror-Polki Maang Tikka',
+      note: 'A crown of tiny mirrors for festive and bridal edits',
+      price: 84,
+      badge: 'New',
+      category: 'Necklaces',
+      desc: 'Traditional mirror polki work in a lightweight silhouette. Designed to sit comfortably through long wedding functions and photographs beautifully in warm light.',
+      details: ['Finish: Gold Polish', 'Stones: Mirror Polki', 'Attachment: Hair hook + chain', 'Weight: Featherlight 12 g'],
+      slides: [
+        [U('photo-1617038220319-276d3cfab638'), U('photo-1617038220319-276d3cfab638')],
+        [U('photo-1611652022419-a9419f74343d'), U('photo-1611652022419-a9419f74343d')],
+        [U('photo-1601121141461-9d6647bca1ed'), U('photo-1601121141461-9d6647bca1ed')],
+        [U('photo-1605100804763-247f67b3557e'), U('photo-1605100804763-247f67b3557e')]
+      ]
+    },
+    {
+      id: 'kamal-polki-necklace',
+      title: 'Kamal Polki Necklace',
+      note: 'Lotus motifs set in warm antique gold',
+      price: 128,
+      category: 'Necklaces',
+      desc: 'Hand-set polki stones arranged in lotus motifs along a delicate chain — pairs equally with a silk saree or a clean white shirt.',
+      details: ['Finish: Antique Gold', 'Setting: Hand-set Polki', 'Chain: 16–18 in', 'Closure: Adjustable hook'],
+      slides: [
+        [U('photo-1605100804763-247f67b3557e'), U('photo-1605100804763-247f67b3557e')],
+        [U('photo-1617038220319-276d3cfab638'), U('photo-1617038220319-276d3cfab638')],
+        [U('photo-1599643478518-a784e5dc4c8f'), U('photo-1599643478518-a784e5dc4c8f')],
+        [U('photo-1584302179602-e4c3d3fd629d'), U('photo-1584302179602-e4c3d3fd629d')]
+      ]
+    },
+    {
+      id: 'devika-charm-bangle',
+      title: 'Devika Charm Bangle',
+      note: 'Stack it with gold or wear it solo as a statement',
+      price: 96,
+      category: 'Charms & Birthstones',
+      desc: 'A sculpted gold-tone bangle finished with tiny dangling charms that move with your wrist. Made for everyday stacking.',
+      details: ['Finish: Brushed Gold Tone', 'Size: 2.6 (M) — adjust via size guide', 'Closure: Hinged', 'Charms: 5 drops'],
+      slides: [
+        [U('photo-1573408301185-9146fe634ad0'), U('photo-1573408301185-9146fe634ad0')],
+        [U('photo-1611591437281-460bfbe1220a'), U('photo-1611591437281-460bfbe1220a')],
+        [U('photo-1611652022419-a9419f74343d'), U('photo-1611652022419-a9419f74343d')],
+        [U('photo-1602173574767-37ac01994b2a'), U('photo-1602173574767-37ac01994b2a')]
+      ]
+    }
   ];
 
   var CHARMS = [
-    { id: 'canvas',  title: 'Charm Canvas Stacked Bracelet',     note: 'Build it piece by piece', price: 60, img: IMG + 'photo-1611591437281-460bfbe1220a' + Q },
-    { id: 'elephant',title: 'Elephant Charm — New Beginnings',   note: 'For luck and clear roads', price: 38, img: IMG + 'photo-1611652022419-a9419f74343d' + Q },
-    { id: 'pearl',   title: 'June Birthstone Charm — Pearl',     note: 'A quiet kind of light',   price: 23, img: IMG + 'photo-1602173574767-37ac01994b2a' + Q },
-    { id: 'sunmoon', title: 'Sun &amp; Moon Flip Charm',         note: 'Two sides, one pendant',   price: 38, badge: 'Bestseller', img: IMG + 'photo-1599643478518-a784e5dc4c8f' + Q }
+    {
+      id: 'charm-canvas-bracelet',
+      journalIdx: 8,
+      title: 'Charm Canvas Stacked Bracelet',
+      note: 'Build your own story piece by piece',
+      price: 60,
+      category: 'Charms & Birthstones',
+      desc: 'A fine gold-tone chain bracelet designed to hold up to five My Mystery charms. Layer with the Rainbow Teardrop Chain for a full wrist-to-neck story.',
+      details: ['Base: Gold Tone Link Chain', 'Length: 16–19 cm', 'Clasp: Lobster', 'Fits up to 5 charms'],
+      slides: [
+        ['journal-9.jpg', U('photo-1605100804763-247f67b3557e')],
+        ['journal-6.jpg', U('photo-1611591437281-460bfbe1220a')],
+        [U('photo-1573408301185-9146fe634ad0'), U('photo-1573408301185-9146fe634ad0')],
+        [U('photo-1611652022419-a9419f74343d'), U('photo-1611652022419-a9419f74343d')]
+      ]
+    },
+    {
+      id: 'elephant-charm',
+      journalIdx: 5,
+      title: 'Elephant Charm — New Beginnings',
+      note: 'For luck, strength and clear roads ahead',
+      price: 38,
+      badge: 'Bestseller',
+      category: 'Charms & Birthstones',
+      desc: 'A small sculpted elephant charm with a brushed gold finish. Slip it onto a charm bracelet or wear it as a standalone pendant.',
+      details: ['Finish: Brushed Gold', 'Size: 12 mm', 'Attachment: Clasp loop', 'Meaning: Luck & new beginnings'],
+      slides: [
+        ['journal-6.jpg', U('photo-1611652022419-a9419f74343d')],
+        [U('photo-1611591437281-460bfbe1220a'), U('photo-1611591437281-460bfbe1220a')],
+        [U('photo-1602173574767-37ac01994b2a'), U('photo-1602173574767-37ac01994b2a')],
+        [U('photo-1605100804763-247f67b3557e'), U('photo-1605100804763-247f67b3557e')]
+      ]
+    },
+    {
+      id: 'june-pearl-charm',
+      title: 'June Birthstone Charm — Pearl',
+      note: 'A quiet kind of light for June birthdays',
+      price: 28,
+      category: 'Charms & Birthstones',
+      desc: 'A luminous freshwater pearl set on a gold-tone bail, made to be added to a charm chain or gifted as a small milestone token.',
+      details: ['Gemstone: Freshwater Pearl', 'Finish: Gold Tone Bail', 'Size: 9 mm pearl', 'Birthstone: June'],
+      slides: [
+        [U('photo-1602173574767-37ac01994b2a'), U('photo-1602173574767-37ac01994b2a')],
+        [U('photo-1611591437281-460bfbe1220a'), U('photo-1611591437281-460bfbe1220a')],
+        [U('photo-1599643478518-a784e5dc4c8f'), U('photo-1599643478518-a784e5dc4c8f')],
+        [U('photo-1608042314453-ae338d80c427'), U('photo-1608042314453-ae338d80c427')]
+      ]
+    },
+    {
+      id: 'sun-moon-flip-charm',
+      title: 'Sun &amp; Moon Flip Charm',
+      note: 'Two sides, one pendant — rotate for day or night',
+      price: 42,
+      category: 'Charms & Birthstones',
+      desc: 'A double-sided charm with a carved sun on one face and crescent moon on the other. A wearable reminder of balance.',
+      details: ['Finish: Antique Gold Tone', 'Diameter: 14 mm', 'Double-sided: Sun / Moon', 'Attachment: Clasp loop'],
+      slides: [
+        [U('photo-1599643478518-a784e5dc4c8f'), U('photo-1599643478518-a784e5dc4c8f')],
+        [U('photo-1617038220319-276d3cfab638'), U('photo-1617038220319-276d3cfab638')],
+        [U('photo-1515562141207-7a88fb7ce338', 1200), U('photo-1515562141207-7a88fb7ce338', 1200)],
+        [U('photo-1601121141461-9d6647bca1ed'), U('photo-1601121141461-9d6647bca1ed')]
+      ]
+    },
+    {
+      id: 'crystal-chain-maang-tikka',
+      journalIdx: 10,
+      title: 'Crystal Chain Maang Tikka & Azure Studs',
+      note: 'Silver crystal chain with quartz beads, paired with blue studs',
+      price: 78,
+      category: 'Necklaces',
+      desc: 'A modern featherlight take on the maang tikka: silver chain links, a central crystal cluster, and branching strands of raw quartz chips ending in a crystal drop.',
+      details: ['Finish: Silver Tone', 'Stones: Clear Crystal & Quartz', 'Style: Hair chain / Maang tikka', 'Set: Includes Azure studs'],
+      slides: [
+        ['journal-11.jpg', U('photo-1611652022419-a9419f74343d')],
+        ['journal-8.jpg', U('photo-1601121141461-9d6647bca1ed')],
+        [U('photo-1620656798579-1984d9e87df7'), U('photo-1620656798579-1984d9e87df7')],
+        [U('photo-1584302179602-e4c3d3fd629d'), U('photo-1584302179602-e4c3d3fd629d')]
+      ]
+    },
+    {
+      id: 'collectors-flatlay-set',
+      journalIdx: 3,
+      title: "The Collector's Flatlay Set",
+      note: 'Curated festive mix of enamel, crystal and gold pieces',
+      price: 196,
+      compare: 230,
+      badge: 'Limited',
+      category: 'Curated Sets',
+      desc: 'Our studio flatlay brought to life — a coordinated set of earrings, layered chains and charm pieces curated for gifting or bridal trousseau packing.',
+      details: ['Includes: 5 coordinated pieces', 'Finish: Mixed Gold & Silver', 'Packaging: 2 gift boxes', 'Edition: Limited studio set'],
+      slides: [
+        ['journal-4.jpg', U('photo-1515562141207-7a88fb7ce338', 1200)],
+        ['journal-1.jpg', U('photo-1535632066927-ab7c9ab60908')],
+        ['journal-10.jpg', U('photo-1599643478518-a784e5dc4c8f')],
+        ['journal-5.jpg', U('photo-1599643478518-a784e5dc4c8f')]
+      ]
+    }
   ];
 
   var ALL = BEST.concat(CHARMS);
@@ -1522,142 +2057,23 @@ body:not(.owner-mode) .j-replace{display:none!important;}
 
   /* ============ MINI JOURNAL DATA (12 pieces) ============ */
   var JOURNAL = [
-    {
-      num: '01',
-      category: 'Ear Stories',
-      title: 'Crimson Enamel Heart Hoops',
-      short: 'Deep ruby enamel hearts suspended from slim gold hoops.',
-      img: 'journal-1.jpg',
-      fallback: IMG + 'photo-1535632066927-ab7c9ab60908' + Q,
-      body1: 'A study in warmth and weightlessness. Hand-poured crimson enamel sits inside a softly undulating gold bezel, hung from an open gold hoop that catches the afternoon sun.',
-      body2: 'Easy enough for a white shirt and denim, bold enough to carry an evening on its own.',
-      note: 'Styling note: Pair with bare shoulders or a crisp open collar so the drop heart sits just below the jawline.'
-    },
-    {
-      num: '02',
-      category: 'Ear Stories',
-      title: 'Jewelled Hummingbird Chain Earrings',
-      short: 'Sculpted gold birds with ruby & teal stones on fine chain drops.',
-      img: 'journal-2.jpg',
-      fallback: IMG + 'photo-1631982690223-8aa4be0a2497' + Q,
-      body1: 'Each hummingbird is cast in gold tone with spread wings, a faceted ruby-red teardrop at its centre, and tiny teal stones along the crest. A whisper-fine chain lets the bird flutter as you move.',
-      body2: 'Jewellery that feels alive — light on the ear, rich in colour.',
-      note: 'Finished with secure post backs and delicate cable chains so they float rather than pull.'
-    },
-    {
-      num: '03',
-      category: 'Ear Stories',
-      title: 'Crystal Pavé Butterfly Studs',
-      short: 'Silver-tone butterflies encrusted with clear pavé stones.',
-      img: 'journal-3.jpg',
-      fallback: IMG + 'photo-1620656798579-1984d9e87df7' + Q,
-      body1: 'A classic silhouette reworked for evening light. Rows of sparkling rhinestones cover every wing, framed in polished silver tone with clean stud backs.',
-      body2: 'Made to be worn with second-skin earrings or as the finishing point of a sleek bun.',
-      note: 'Light enough for all-day wear, bright enough for flash photography.'
-    },
-    {
-      num: '04',
-      category: 'Flatlays',
-      title: "The Collector's Flatlay",
-      short: 'An afternoon edit of enamel, crystal, gold & raw linen.',
-      img: 'journal-4.jpg',
-      fallback: IMG + 'photo-1515562141207-7a88fb7ce338' + Q,
-      body1: 'Spread across ivory linen, our studio edit brings together the spectrum of My Mystery — rainbow teardrop chains, silver crystal lattice, crimson heart hoops, emerald rings and pink tulip drops.',
-      body2: 'Nothing matches by accident; each piece plays off the other’s metal and enamel.',
-      note: 'Shot in natural late-afternoon light with no retouching on the pieces.'
-    },
-    {
-      num: '05',
-      category: 'Ear Stories',
-      title: 'Tulip Bud Drop Earrings',
-      short: 'Folded pink petals & forest-green stems on slim gold wire.',
-      img: 'journal-5.jpg',
-      fallback: IMG + 'photo-1599643478518-a784e5dc4c8f' + Q,
-      body1: 'Inspired by closed tulip buds in a spring garden. Hand-shaped pink enamel petals sit under dark green caps, suspended from sculptural gold wire ear hooks.',
-      body2: 'A gentle splash of colour that works for daytime functions and holiday packing.',
-      note: 'Each petal is painted by hand, so every pair carries subtle tonal variations.'
-    },
-    {
-      num: '06',
-      category: 'Colour & Charms',
-      title: 'Rainbow Teardrop Charm Chain',
-      short: 'Translucent yellow, green & blue drops with coin discs.',
-      img: 'journal-6.jpg',
-      fallback: IMG + 'photo-1611591437281-460bfbe1220a' + Q,
-      body1: 'A cascade of translucent enamel teardrops — lemon, emerald and sky blue — linked along fine gold chain with flat brushed coin charms catching the light.',
-      body2: 'Playful, bright and endlessly layerable with a plain chain or collar.',
-      note: 'Length adjustable via the extender links at the back.'
-    },
-    {
-      num: '07',
-      category: 'Necklaces',
-      title: 'Crystal Lattice Statement Necklace',
-      short: 'Geometric silver filigree set with sparkling stones.',
-      img: 'journal-7.jpg',
-      fallback: IMG + 'photo-1584302179602-e4c3d3fd629d' + Q,
-      body1: 'A long lattice of silver-tone filigree, densely set with clear crystal stones forming diamond and scroll motifs that taper to a pointed drop.',
-      body2: 'Designed to lie flat against the collarbone and pick up every bit of light in the room.',
-      note: 'Looks especially sharp against ivory silk, black crepe or bare skin.'
-    },
-    {
-      num: '08',
-      category: 'Ear Stories',
-      title: 'Azure Rose Square Studs',
-      short: 'Deep blue & teal sculpted rose enamel in matte gold bezels.',
-      img: 'journal-8.jpg',
-      fallback: IMG + 'photo-1601121141461-9d6647bca1ed' + Q,
-      body1: 'Soft cushion-square studs with a swirling rose motif painted in layered cobalt and teal. The brushed gold bezel gives them a vintage, collectible feel.',
-      body2: 'Unexpected from afar, rich up close — the kind of piece people ask about.',
-      note: 'Pairs beautifully with the Crystal Chain hair piece.'
-    },
-    {
-      num: '09',
-      category: 'Colour & Charms',
-      title: 'Silk Light & Rainbow Drops',
-      short: 'Our signature rainbow drop chain resting on champagne silk.',
-      img: 'journal-9.jpg',
-      fallback: IMG + 'photo-1605100804763-247f67b3557e' + Q,
-      body1: 'An editorial still life of the rainbow teardrop necklace — gold links, coin discs and translucent blue, green and yellow drops pooling on warm silk.',
-      body2: 'A reminder that colour can be quiet when the metal is warm.',
-      note: 'Signature My Mystery studio shot.'
-    },
-    {
-      num: '10',
-      category: 'Necklaces',
-      title: 'Sunburst Coin & Rainbow Drops',
-      short: 'Embossed gold sunburst medallion with central crystal.',
-      img: 'journal-10.jpg',
-      fallback: IMG + 'photo-1599643478518-a784e5dc4c8f' + Q,
-      body1: 'A large hammered gold-toned medallion with radiating petal motifs, granulated dots and a faceted clear crystal at the centre — shown layered with the rainbow teardrop chain.',
-      body2: 'The medallion alone feels like a talisman; layered, it becomes a full festive story.',
-      note: 'Makes an effortless gift for birthdays, weddings and housewarmings.'
-    },
-    {
-      num: '11',
-      category: 'Necklaces',
-      title: 'Crystal Chain Maang Tikka & Azure Studs',
-      short: 'Silver crystal chain with quartz beads, paired with blue studs.',
-      img: 'journal-11.jpg',
-      fallback: IMG + 'photo-1611652022419-a9419f74343d' + Q,
-      body1: 'A modern, featherlight take on the maang tikka: silver chain links, a central crystal cluster, and branching strands of raw quartz chips ending in a crystal drop.',
-      body2: 'Shown here beside the Azure Rose square studs for a tonal blue-and-silver set.',
-      note: 'Can also be worn as a delicate hair chain or bracelet wrap.'
-    },
-    {
-      num: '12',
-      category: 'Ear Stories',
-      title: 'Emerald Cube Huggie Hoops',
-      short: 'Faceted emerald-green square stones in caged gold huggy hoops.',
-      img: 'journal-12.jpg',
-      fallback: IMG + 'photo-1608042314453-ae338d80c427' + Q,
-      body1: 'A jewel-box green set inside open gold prongs on easy hinged leverback hoops. The faceted cube catches light from every angle while the huggy silhouette stays secure.',
-      body2: 'Instant polish — pairs with gold, silver and traditional Indian silks alike.',
-      note: 'Hinged leverback closure for comfortable, secure everyday wear.'
-    }
+    { num: '01', category: 'Ear Stories', title: 'Crimson Enamel Heart Hoops', short: 'Deep ruby enamel hearts suspended from slim gold hoops.', img: 'journal-1.jpg', fallback: U('photo-1535632066927-ab7c9ab60908'), body1: 'A study in warmth and weightlessness. Hand-poured crimson enamel sits inside a softly undulating gold bezel, hung from an open gold hoop that catches the afternoon sun.', body2: 'Easy enough for a white shirt and denim, bold enough to carry an evening on its own.', note: 'Styling note: Pair with bare shoulders or a crisp open collar so the drop heart sits just below the jawline.' },
+    { num: '02', category: 'Ear Stories', title: 'Jewelled Hummingbird Chain Earrings', short: 'Sculpted gold birds with ruby & teal stones on fine chain drops.', img: 'journal-2.jpg', fallback: U('photo-1631982690223-8aa4be0a2497'), body1: 'Each hummingbird is cast in gold tone with spread wings, a faceted ruby-red teardrop at its centre, and tiny teal stones along the crest. A whisper-fine chain lets the bird flutter as you move.', body2: 'Jewellery that feels alive — light on the ear, rich in colour.', note: 'Finished with secure post backs and delicate cable chains so they float rather than pull.' },
+    { num: '03', category: 'Ear Stories', title: 'Crystal Pavé Butterfly Studs', short: 'Silver-tone butterflies encrusted with clear pavé stones.', img: 'journal-3.jpg', fallback: U('photo-1620656798579-1984d9e87df7'), body1: 'A classic silhouette reworked for evening light. Rows of sparkling rhinestones cover every wing, framed in polished silver tone with clean stud backs.', body2: 'Made to be worn with second-skin earrings or as the finishing point of a sleek bun.', note: 'Light enough for all-day wear, bright enough for flash photography.' },
+    { num: '04', category: 'Flatlays', title: "The Collector's Flatlay", short: 'An afternoon edit of enamel, crystal, gold & raw linen.', img: 'journal-4.jpg', fallback: U('photo-1515562141207-7a88fb7ce338', 1200), body1: 'Spread across ivory linen, our studio edit brings together the spectrum of My Mystery — rainbow teardrop chains, silver crystal lattice, crimson heart hoops, emerald rings and pink tulip drops.', body2: 'Nothing matches by accident; each piece plays off the other’s metal and enamel.', note: 'Shot in natural late-afternoon light with no retouching on the pieces.' },
+    { num: '05', category: 'Ear Stories', title: 'Tulip Bud Drop Earrings', short: 'Folded pink petals & forest-green stems on slim gold wire.', img: 'journal-5.jpg', fallback: U('photo-1599643478518-a784e5dc4c8f'), body1: 'Inspired by closed tulip buds in a spring garden. Hand-shaped pink enamel petals sit under dark green caps, suspended from sculptural gold wire ear hooks.', body2: 'A gentle splash of colour that works for daytime functions and holiday packing.', note: 'Each petal is painted by hand, so every pair carries subtle tonal variations.' },
+    { num: '06', category: 'Colour & Charms', title: 'Rainbow Teardrop Charm Chain', short: 'Translucent yellow, green & blue drops with coin discs.', img: 'journal-6.jpg', fallback: U('photo-1611591437281-460bfbe1220a'), body1: 'A cascade of translucent enamel teardrops — lemon, emerald and sky blue — linked along fine gold chain with flat brushed coin charms catching the light.', body2: 'Playful, bright and endlessly layerable with a plain chain or collar.', note: 'Length adjustable via the extender links at the back.' },
+    { num: '07', category: 'Necklaces', title: 'Crystal Lattice Statement Necklace', short: 'Geometric silver filigree set with sparkling stones.', img: 'journal-7.jpg', fallback: U('photo-1584302179602-e4c3d3fd629d'), body1: 'A long lattice of silver-tone filigree, densely set with clear crystal stones forming diamond and scroll motifs that taper to a pointed drop.', body2: 'Designed to lie flat against the collarbone and pick up every bit of light in the room.', note: 'Looks especially sharp against ivory silk, black crepe or bare skin.' },
+    { num: '08', category: 'Ear Stories', title: 'Azure Rose Square Studs', short: 'Deep blue & teal sculpted rose enamel in matte gold bezels.', img: 'journal-8.jpg', fallback: U('photo-1601121141461-9d6647bca1ed'), body1: 'Soft cushion-square studs with a swirling rose motif painted in layered cobalt and teal. The brushed gold bezel gives them a vintage, collectible feel.', body2: 'Unexpected from afar, rich up close — the kind of piece people ask about.', note: 'Pairs beautifully with the Crystal Chain hair piece.' },
+    { num: '09', category: 'Colour & Charms', title: 'Silk Light & Rainbow Drops', short: 'Our signature rainbow drop chain resting on champagne silk.', img: 'journal-9.jpg', fallback: U('photo-1605100804763-247f67b3557e'), body1: 'An editorial still life of the rainbow teardrop necklace — gold links, coin discs and translucent blue, green and yellow drops pooling on warm silk.', body2: 'A reminder that colour can be quiet when the metal is warm.', note: 'Signature My Mystery studio shot.' },
+    { num: '10', category: 'Necklaces', title: 'Sunburst Coin & Rainbow Drops', short: 'Embossed gold sunburst medallion with central crystal.', img: 'journal-10.jpg', fallback: U('photo-1599643478518-a784e5dc4c8f'), body1: 'A large hammered gold-toned medallion with radiating petal motifs, granulated dots and a faceted clear crystal at the centre — shown layered with the rainbow teardrop chain.', body2: 'The medallion alone feels like a talisman; layered, it becomes a full festive story.', note: 'Makes an effortless gift for birthdays, weddings and housewarmings.' },
+    { num: '11', category: 'Necklaces', title: 'Crystal Chain Maang Tikka & Azure Studs', short: 'Silver crystal chain with quartz beads, paired with blue studs.', img: 'journal-11.jpg', fallback: U('photo-1611652022419-a9419f74343d'), body1: 'A modern, featherlight take on the maang tikka: silver chain links, a central crystal cluster, and branching strands of raw quartz chips ending in a crystal drop.', body2: 'Shown here beside the Azure Rose square studs for a tonal blue-and-silver set.', note: 'Can also be worn as a delicate hair chain or bracelet wrap.' },
+    { num: '12', category: 'Ear Stories', title: 'Emerald Cube Huggie Hoops', short: 'Faceted emerald-green square stones in caged gold huggy hoops.', img: 'journal-12.jpg', fallback: U('photo-1608042314453-ae338d80c427'), body1: 'A jewel-box green set inside open gold prongs on easy hinged leverback hoops. The faceted cube catches light from every angle while the huggy silhouette stays secure.', body2: 'Instant polish — pairs with gold, silver and traditional Indian silks alike.', note: 'Hinged leverback closure for comfortable, secure everyday wear.' }
   ];
 
-  /* ============ JOURNAL CUSTOM PHOTOS STORAGE ============ */
+  /* ============ CUSTOM PHOTOS STORAGE ============ */
   var journalCustomPhotos = loadJSON(STORAGE_JOURNAL_PHOTOS) || {};
+  var productCustomPhotos = loadJSON(STORAGE_PRODUCT_PHOTOS) || {};
 
   function getJournalImage(idx) {
     var j = JOURNAL[idx];
@@ -1665,11 +2081,41 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     return journalCustomPhotos[idx] || j.img;
   }
 
+  function getProductSlides(p) {
+    var raw = p.slides || [];
+    var custom = productCustomPhotos[p.id] || [];
+    var out = [];
+    for (var i = 0; i < 4; i++) {
+      var src = '', fb = '';
+      if (raw[i]) { src = raw[i][0]; fb = raw[i][1] || raw[i][0]; }
+      else if (raw.length) {
+        var last = raw[raw.length - 1];
+        src = last[0]; fb = last[1] || last[0];
+      }
+      if (i === 0 && typeof p.journalIdx === 'number' && journalCustomPhotos[p.journalIdx]) {
+        src = journalCustomPhotos[p.journalIdx];
+      }
+      if (custom[i]) { src = custom[i]; fb = custom[i]; }
+      out.push({ src: src, fallback: fb });
+    }
+    return out;
+  }
+
+  function getProductCover(p) {
+    var slides = getProductSlides(p);
+    return slides[0];
+  }
+
   function saveJournalPhotosToStorage() {
     var ok = saveJSON(STORAGE_JOURNAL_PHOTOS, journalCustomPhotos);
-    if (!ok) {
-      showToast('Could not save all photos (storage full) — showing for this session');
-    }
+    if (!ok) showToast('Could not save all photos (storage full) — showing for this session');
+  }
+
+  function saveProductPhotosFor(id) {
+    var lsOk = saveJSON(STORAGE_PRODUCT_PHOTOS, productCustomPhotos);
+    return idbSetProductPhotos(id, productCustomPhotos[id]).then(function (idbOk) {
+      return lsOk || idbOk;
+    });
   }
 
   function compressImageFile(file, maxDim, quality) {
@@ -1693,11 +2139,8 @@ body:not(.owner-mode) .j-replace{display:none!important;}
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, cw, ch);
             ctx.drawImage(img, 0, 0, cw, ch);
-            var dataUrl = canvas.toDataURL('image/jpeg', quality || 0.82);
-            resolve(dataUrl);
-          } catch (err) {
-            resolve(reader.result);
-          }
+            resolve(canvas.toDataURL('image/jpeg', quality || 0.82));
+          } catch (err) { resolve(reader.result); }
         };
         img.src = reader.result;
       };
@@ -1710,12 +2153,8 @@ body:not(.owner-mode) .j-replace{display:none!important;}
       var idx = parseInt(img.getAttribute('data-teaser-idx'), 10);
       var j = JOURNAL[idx];
       if (!j) return;
-      var src = getJournalImage(idx);
-      img.onerror = function () {
-        this.onerror = null;
-        this.src = j.fallback;
-      };
-      img.src = src;
+      img.onerror = function () { this.onerror = null; this.src = j.fallback; };
+      img.src = getJournalImage(idx);
     });
   }
 
@@ -1723,20 +2162,15 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     var statusEl = document.getElementById('journalUploadStatus');
     var resetBtn = document.getElementById('journalResetBtn');
     if (!statusEl) return;
-
     var count = Object.keys(journalCustomPhotos).length;
-
     if (!ownerMode) {
       statusEl.textContent = '';
       if (resetBtn) resetBtn.hidden = true;
       return;
     }
-
-    if (count > 0) {
-      statusEl.textContent = count + ' of 12 chapters using your uploaded photos · Hover any chapter and tap Photo to swap a single image · Saved in this browser.';
-    } else {
-      statusEl.textContent = 'Select 1 or all 12 photos — they fill chapters in order and save in this browser. You can also drag & drop images here.';
-    }
+    statusEl.textContent = count > 0
+      ? count + ' of 12 chapters using your uploaded photos · Hover any chapter and tap Photo to swap a single image · Saved in this browser.'
+      : 'Select 1 or all 12 photos — they fill chapters in order and save in this browser. You can also drag & drop images here.';
     if (resetBtn) resetBtn.hidden = count === 0;
   }
 
@@ -1745,46 +2179,129 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     journalCustomPhotos[index] = dataUrl;
     saveJournalPhotosToStorage();
     renderJournal(activeJournalFilter);
+    renderGrid(document.getElementById('bestGrid'), BEST);
+    renderGrid(document.getElementById('charmGrid'), CHARMS);
     updateTeaserImages();
     updateJournalUploadStatus();
-    if (journalLightbox && journalLightbox.classList.contains('open') && currentLightboxIndex === index) {
-      openLightbox(index);
+    if (currentProduct && currentProduct.journalIdx === index) {
+      renderProductSlides();
     }
   }
 
   async function handleJournalFiles(fileList, startIndex) {
     if (!ownerMode) return;
-
     var files = Array.prototype.slice.call(fileList || []).filter(function (f) {
       return f && f.type && f.type.indexOf('image/') === 0;
     });
-    if (!files.length) {
-      showToast('Please choose image files');
-      return;
-    }
-
-    files.sort(function (a, b) {
-      return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' });
-    });
-
+    if (!files.length) { showToast('Please choose image files'); return; }
+    files.sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }); });
     var start = typeof startIndex === 'number' ? startIndex : 0;
     var countToLoad = Math.min(files.length, JOURNAL.length - start);
     if (countToLoad <= 0) return;
-
     showToast('Loading ' + countToLoad + ' photo' + (countToLoad === 1 ? '' : 's') + '…');
+    for (var i = 0; i < countToLoad; i++) {
+      try {
+        journalCustomPhotos[start + i] = await compressImageFile(files[i], 1050, 0.82);
+      } catch (err) {}
+    }
+    saveJournalPhotosToStorage();
+    renderJournal(activeJournalFilter);
+    renderGrid(document.getElementById('bestGrid'), BEST);
+    renderGrid(document.getElementById('charmGrid'), CHARMS);
+    updateTeaserImages();
+    updateJournalUploadStatus();
+    showToast(countToLoad + ' photo' + (countToLoad === 1 ? '' : 's') + ' added');
+  }
+
+  /* ============ PRODUCT SLIDE UPLOAD (OWNER ONLY) ============ */
+  async function handleProductFiles(productId, fileList, startIndex) {
+    if (!ownerMode) return;
+    var files = Array.prototype.slice.call(fileList || []).filter(function (f) {
+      return f && f.type && f.type.indexOf('image/') === 0;
+    });
+    if (!files.length) { showToast('Please choose image files'); return; }
+    files.sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }); });
+
+    var start = typeof startIndex === 'number' ? startIndex : 0;
+    var countToLoad = Math.min(files.length, 4 - start);
+    if (countToLoad <= 0) return;
+
+    showToast('Loading ' + countToLoad + ' slide' + (countToLoad === 1 ? '' : 's') + '…');
+
+    var arr = (productCustomPhotos[productId] || []).slice(0, 4);
+    while (arr.length < 4) arr.push(null);
 
     for (var i = 0; i < countToLoad; i++) {
       try {
-        var dataUrl = await compressImageFile(files[i], 1050, 0.82);
-        journalCustomPhotos[start + i] = dataUrl;
+        arr[start + i] = await compressImageFile(files[i], 820, 0.78);
       } catch (err) {}
     }
 
-    saveJournalPhotosToStorage();
-    renderJournal(activeJournalFilter);
-    updateTeaserImages();
-    updateJournalUploadStatus();
-    showToast(countToLoad + ' photo' + (countToLoad === 1 ? '' : 's') + ' added to Mini Journal');
+    productCustomPhotos[productId] = arr;
+    var saved = await saveProductPhotosFor(productId);
+
+    if (document.getElementById('bestGrid')) renderGrid(document.getElementById('bestGrid'), BEST);
+    if (document.getElementById('charmGrid')) renderGrid(document.getElementById('charmGrid'), CHARMS);
+    renderWishlist();
+    renderCart();
+    if (searchInput) renderSearchResults(searchInput.value);
+
+    if (currentProduct && currentProduct.id === productId) {
+      if (start === 0) currentSlideIndex = 0;
+      renderProductSlides();
+      updatePmOwnerUI();
+    }
+
+    showToast(saved
+      ? countToLoad + ' slide' + (countToLoad === 1 ? '' : 's') + ' saved for this piece'
+      : 'Slides updated for this session — browser storage full');
+  }
+
+  async function handleProductSingleFile(productId, slideIndex, file) {
+    if (!ownerMode || !file) return;
+    try {
+      var dataUrl = await compressImageFile(file, 820, 0.78);
+      var arr = (productCustomPhotos[productId] || []).slice(0, 4);
+      while (arr.length < 4) arr.push(null);
+      arr[slideIndex] = dataUrl;
+      productCustomPhotos[productId] = arr;
+      await saveProductPhotosFor(productId);
+
+      if (document.getElementById('bestGrid')) renderGrid(document.getElementById('bestGrid'), BEST);
+      if (document.getElementById('charmGrid')) renderGrid(document.getElementById('charmGrid'), CHARMS);
+      renderWishlist();
+      renderCart();
+      if (searchInput) renderSearchResults(searchInput.value);
+
+      if (currentProduct && currentProduct.id === productId) {
+        currentSlideIndex = slideIndex;
+        renderProductSlides();
+        updatePmOwnerUI();
+      }
+      showToast('Slide ' + (slideIndex + 1) + ' updated');
+    } catch (err) {
+      showToast('Could not read that image');
+    }
+  }
+
+  async function resetProductSlides(productId) {
+    if (!ownerMode) return;
+    delete productCustomPhotos[productId];
+    saveJSON(STORAGE_PRODUCT_PHOTOS, productCustomPhotos);
+    await idbSetProductPhotos(productId, null);
+
+    if (document.getElementById('bestGrid')) renderGrid(document.getElementById('bestGrid'), BEST);
+    if (document.getElementById('charmGrid')) renderGrid(document.getElementById('charmGrid'), CHARMS);
+    renderWishlist();
+    renderCart();
+    if (searchInput) renderSearchResults(searchInput.value);
+
+    if (currentProduct && currentProduct.id === productId) {
+      currentSlideIndex = 0;
+      renderProductSlides();
+      updatePmOwnerUI();
+    }
+    showToast('Slides reset to studio photos');
   }
 
   /* ============ WISHLIST ============ */
@@ -1798,6 +2315,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   function syncWishButtons() {
     document.querySelectorAll('[data-wish-toggle]').forEach(function (btn) {
       var id = btn.getAttribute('data-wish-toggle');
+      if (!id) return;
       var active = isWished(id);
       btn.classList.toggle('is-wish', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
@@ -1809,7 +2327,6 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     var itemsEl = document.querySelector('[data-wishlist-items]');
     var countEls = document.querySelectorAll('[data-wish-count]');
     if (!itemsEl) return;
-
     countEls.forEach(function (el) {
       el.textContent = wishlist.length;
       if (el.classList.contains('wish-count')) el.hidden = wishlist.length === 0;
@@ -1821,8 +2338,9 @@ body:not(.owner-mode) .j-replace{display:none!important;}
       itemsEl.innerHTML = wishlist.map(function (id) {
         var p = findProduct(id);
         if (!p) return '';
+        var cover = getProductCover(p);
         return '<div class="cart-row">' +
-          '<div class="cart-thumb"><img src="' + p.img + '" alt="" onerror="this.remove()"></div>' +
+          '<div class="cart-thumb"><img src="' + cover.src + '" data-fallback="' + cover.fallback + '" alt="" onerror="this.onerror=null;this.src=this.getAttribute(\'data-fallback\')"></div>' +
           '<div class="cart-info">' +
             '<h3>' + p.title + '</h3>' +
             '<p class="cart-price">' + money(p.price) + ' USD</p>' +
@@ -1859,7 +2377,8 @@ body:not(.owner-mode) .j-replace{display:none!important;}
       ? '<s>' + money(p.compare) + '</s> ' + money(p.price) + ' USD'
       : money(p.price) + ' USD';
     var wished = isWished(p.id);
-    return '<article class="card" data-reveal>' +
+    var cover = getProductCover(p);
+    return '<article class="card" data-reveal data-product-open="' + p.id + '" tabindex="0" role="group" aria-label="View ' + p.title.replace(/"/g, '&quot;') + '">' +
       '<div class="media">' +
         (p.badge ? '<span class="badge">' + p.badge + '</span>' : '') +
         '<button class="wish-btn' + (wished ? ' is-wish' : '') + '" type="button" ' +
@@ -1867,7 +2386,8 @@ body:not(.owner-mode) .j-replace{display:none!important;}
                 'aria-pressed="' + (wished ? 'true' : 'false') + '">' +
           '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.5-7.5 10.2-7.5 10.2z"/></svg>' +
         '</button>' +
-        '<img src="' + p.img + '" alt="' + p.title.replace(/&amp;/g, '&') + '" loading="lazy" onerror="this.remove()">' +
+        '<span class="slide-pill">4 photos · Quick view</span>' +
+        '<img src="' + cover.src + '" data-fallback="' + cover.fallback + '" alt="' + p.title.replace(/&amp;/g, '&').replace(/"/g, '&quot;') + '" loading="lazy" onerror="this.onerror=null;this.src=this.getAttribute(\'data-fallback\')">' +
         '<button class="add" type="button" data-add="' + p.id + '">Add to bag</button>' +
       '</div>' +
       '<div class="card-body">' +
@@ -1882,8 +2402,184 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     if (!el) return;
     el.innerHTML = list.map(cardHTML).join('');
   }
-  renderGrid(document.getElementById('bestGrid'), BEST);
-  renderGrid(document.getElementById('charmGrid'), CHARMS);
+
+  /* ============ PRODUCT DETAIL MODAL + SLIDESHOW ============ */
+  var productModal = document.getElementById('productModal');
+  var productOverlay = document.getElementById('productOverlay');
+  var pmMainImg = document.getElementById('pmMainImg');
+  var pmBadge = document.getElementById('pmBadge');
+  var pmCounter = document.getElementById('pmCounter');
+  var pmThumbs = document.getElementById('pmThumbs');
+  var pmCategory = document.getElementById('pmCategory');
+  var pmTitle = document.getElementById('pmTitle');
+  var pmNote = document.getElementById('pmNote');
+  var pmPrice = document.getElementById('pmPrice');
+  var pmCompare = document.getElementById('pmCompare');
+  var pmDesc = document.getElementById('pmDesc');
+  var pmDetails = document.getElementById('pmDetails');
+  var pmQtyVal = document.getElementById('pmQtyVal');
+  var pmWishBtn = document.getElementById('pmWishBtn');
+  var pmAddToBag = document.getElementById('pmAddToBag');
+  var pmPrev = document.getElementById('pmPrev');
+  var pmNext = document.getElementById('pmNext');
+  var pmQtyMinus = document.getElementById('pmQtyMinus');
+  var pmQtyPlus = document.getElementById('pmQtyPlus');
+
+  var pmOwnerBar = document.getElementById('pmOwnerBar');
+  var pmOwnerStatus = document.getElementById('pmOwnerStatus');
+  var pmPickAllBtn = document.getElementById('pmPickAllBtn');
+  var pmReplaceSlideBtn = document.getElementById('pmReplaceSlideBtn');
+  var pmReplaceNum = document.getElementById('pmReplaceNum');
+  var pmResetSlidesBtn = document.getElementById('pmResetSlidesBtn');
+  var pmFilesInput = document.getElementById('pmFilesInput');
+  var pmSingleInput = document.getElementById('pmSingleInput');
+
+  var currentProduct = null;
+  var currentProductSlides = [];
+  var currentSlideIndex = 0;
+  var pmQty = 1;
+
+  function updatePmOwnerUI() {
+    if (!pmOwnerBar) return;
+    pmOwnerBar.hidden = !ownerMode;
+    if (!ownerMode || !currentProduct) return;
+
+    var arr = productCustomPhotos[currentProduct.id] || [];
+    var count = arr.filter(Boolean).length;
+
+    if (pmOwnerStatus) {
+      pmOwnerStatus.textContent = count > 0
+        ? count + ' of 4 slides customized for ' + currentProduct.title.replace(/&amp;/g, '&') + ' · Saved in this browser.'
+        : 'Upload up to 4 photos for this piece — they show on the card, gallery and Mini Journal matches.';
+    }
+    if (pmReplaceNum) pmReplaceNum.textContent = String(currentSlideIndex + 1);
+    if (pmResetSlidesBtn) pmResetSlidesBtn.hidden = count === 0;
+  }
+
+  function renderProductSlides() {
+    if (!currentProduct) return;
+    var slides = getProductSlides(currentProduct);
+    currentProductSlides = slides;
+    if (!slides.length) return;
+    if (currentSlideIndex >= slides.length) currentSlideIndex = 0;
+    if (currentSlideIndex < 0) currentSlideIndex = slides.length - 1;
+
+    var s = slides[currentSlideIndex];
+    pmMainImg.onerror = function () {
+      this.onerror = null;
+      this.src = s.fallback;
+    };
+    pmMainImg.src = s.src;
+    pmMainImg.alt = currentProduct.title;
+
+    pmCounter.textContent = (currentSlideIndex + 1) + ' / ' + slides.length;
+
+    pmThumbs.innerHTML = slides.map(function (sl, idx) {
+      return '<button type="button" class="pm-thumb' + (idx === currentSlideIndex ? ' is-active' : '') + '" data-pm-thumb="' + idx + '" aria-label="Show photo ' + (idx + 1) + '">' +
+        '<img src="' + sl.src + '" data-fallback="' + sl.fallback + '" alt="" onerror="this.onerror=null;this.src=this.getAttribute(\'data-fallback\')">' +
+      '</button>';
+    }).join('');
+
+    updatePmOwnerUI();
+  }
+
+  function openProductModal(id) {
+    var p = findProduct(id);
+    if (!p) return;
+    currentProduct = p;
+    currentProductSlides = getProductSlides(p);
+    currentSlideIndex = 0;
+    pmQty = 1;
+
+    closeCart(); closeAccount(); closeWishlist(); closeSearch(); closeSizeGuide(); closeContact(); closeJournal();
+
+    pmBadge.hidden = !p.badge;
+    if (p.badge) pmBadge.textContent = p.badge;
+
+    pmCategory.textContent = p.category || 'My Mystery';
+    pmTitle.innerHTML = p.title;
+    pmNote.textContent = p.note || '';
+    pmPrice.textContent = money(p.price) + ' USD';
+    if (p.compare) {
+      pmCompare.hidden = false;
+      pmCompare.textContent = money(p.compare) + ' USD';
+    } else {
+      pmCompare.hidden = true;
+    }
+    pmDesc.textContent = p.desc || '';
+
+    var details = p.details || [];
+    pmDetails.innerHTML = details.map(function (d) {
+      var idx = d.indexOf(':');
+      if (idx > 0) return '<li><strong>' + d.slice(0, idx).trim() + ':</strong> ' + d.slice(idx + 1).trim() + '</li>';
+      return '<li>' + d + '</li>';
+    }).join('');
+    pmDetails.hidden = !details.length;
+
+    pmQtyVal.textContent = String(pmQty);
+    pmWishBtn.setAttribute('data-wish-toggle', p.id);
+    syncWishButtons();
+
+    pmOwnerBar.hidden = !ownerMode;
+    pmFilesInput.value = '';
+    pmSingleInput.value = '';
+    renderProductSlides();
+
+    productModal.classList.add('open');
+    productOverlay.classList.add('open');
+    document.body.classList.add('locked');
+  }
+
+  function closeProductModal() {
+    if (!productModal) return;
+    productModal.classList.remove('open');
+    productOverlay.classList.remove('open');
+    syncBodyLock();
+  }
+
+  function stepProductSlide(dir) {
+    if (!currentProductSlides.length) return;
+    currentSlideIndex = (currentSlideIndex + dir + currentProductSlides.length) % currentProductSlides.length;
+    renderProductSlides();
+  }
+
+  /* Product owner uploader events */
+  if (pmPickAllBtn && pmFilesInput) {
+    pmPickAllBtn.addEventListener('click', function () {
+      if (!ownerMode || !currentProduct) return;
+      pmFilesInput.value = '';
+      pmFilesInput.click();
+    });
+  }
+  if (pmFilesInput) {
+    pmFilesInput.addEventListener('change', function () {
+      if (!ownerMode || !currentProduct) return;
+      if (pmFilesInput.files && pmFilesInput.files.length) {
+        handleProductFiles(currentProduct.id, pmFilesInput.files, 0);
+      }
+    });
+  }
+  if (pmReplaceSlideBtn && pmSingleInput) {
+    pmReplaceSlideBtn.addEventListener('click', function () {
+      if (!ownerMode || !currentProduct) return;
+      pmSingleInput.value = '';
+      pmSingleInput.click();
+    });
+  }
+  if (pmSingleInput) {
+    pmSingleInput.addEventListener('change', function () {
+      if (!ownerMode || !currentProduct) return;
+      if (pmSingleInput.files && pmSingleInput.files.length) {
+        handleProductSingleFile(currentProduct.id, currentSlideIndex, pmSingleInput.files[0]);
+      }
+    });
+  }
+  if (pmResetSlidesBtn) {
+    pmResetSlidesBtn.addEventListener('click', function () {
+      if (!ownerMode || !currentProduct) return;
+      resetProductSlides(currentProduct.id);
+    });
+  }
 
   /* ============ MINI JOURNAL RENDER + LIGHTBOX ============ */
   var journalModal = document.getElementById('journalModal');
@@ -1929,8 +2625,8 @@ body:not(.owner-mode) .j-replace{display:none!important;}
             : '<span class="j-num">No. ' + j.num + '</span>') +
           '<span class="j-tag">' + j.category + '</span>' +
           replaceBtn +
-          '<img src="' + src + '" alt="' + j.title.replace(/"/g, '&quot;') + '" loading="lazy" ' +
-               'onerror="this.onerror=null;this.src=\'' + j.fallback + '\'">' +
+          '<img src="' + src + '" data-fallback="' + j.fallback + '" alt="' + j.title.replace(/"/g, '&quot;') + '" loading="lazy" ' +
+               'onerror="this.onerror=null;this.src=this.getAttribute(\'data-fallback\')">' +
         '</div>' +
         '<div class="j-card-body">' +
           '<h3>' + j.title + '</h3>' +
@@ -1943,11 +2639,12 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   }
 
   function openJournal() {
-    closeCart(); closeAccount(); closeWishlist(); closeSearch(); closeSizeGuide(); closeContact();
+    closeCart(); closeAccount(); closeWishlist(); closeSearch(); closeSizeGuide(); closeContact(); closeProductModal();
     renderJournal(activeJournalFilter);
     journalModal.classList.add('open');
     journalOverlay.classList.add('open');
     document.body.classList.add('locked');
+    highlightNav('journal');
   }
 
   function closeJournal() {
@@ -1956,16 +2653,14 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     journalOverlay.classList.remove('open');
     closeLightbox();
     syncBodyLock();
+    updateActiveNavFromScroll();
   }
 
   function openLightbox(idx) {
     if (!JOURNAL[idx]) return;
     currentLightboxIndex = idx;
     var j = JOURNAL[idx];
-    jlImg.onerror = function () {
-      this.onerror = null;
-      this.src = j.fallback;
-    };
+    jlImg.onerror = function () { this.onerror = null; this.src = j.fallback; };
     jlImg.src = getJournalImage(idx);
     jlImg.alt = j.title;
     jlMeta.textContent = 'Chapter ' + j.num + ' · ' + j.category;
@@ -2012,7 +2707,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     });
   }
 
-  /* Uploader handlers */
+  /* Journal uploader handlers */
   var journalFileInput = document.getElementById('journalFileInput');
   var journalSingleFileInput = document.getElementById('journalSingleFileInput');
   var journalPickBtn = document.getElementById('journalPickBtn');
@@ -2030,9 +2725,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
 
   if (journalFileInput) {
     journalFileInput.addEventListener('change', function () {
-      if (journalFileInput.files && journalFileInput.files.length) {
-        handleJournalFiles(journalFileInput.files, 0);
-      }
+      if (journalFileInput.files && journalFileInput.files.length) handleJournalFiles(journalFileInput.files, 0);
     });
   }
 
@@ -2059,6 +2752,8 @@ body:not(.owner-mode) .j-replace{display:none!important;}
       journalCustomPhotos = {};
       try { localStorage.removeItem(STORAGE_JOURNAL_PHOTOS); } catch (e) {}
       renderJournal(activeJournalFilter);
+      renderGrid(document.getElementById('bestGrid'), BEST);
+      renderGrid(document.getElementById('charmGrid'), CHARMS);
       updateTeaserImages();
       updateJournalUploadStatus();
       showToast('Reset to studio photos');
@@ -2075,16 +2770,14 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     ['dragenter', 'dragover'].forEach(function (evt) {
       journalUploader.addEventListener(evt, function (e) {
         if (!ownerMode) return;
-        e.preventDefault();
-        e.stopPropagation();
+        e.preventDefault(); e.stopPropagation();
         journalUploader.classList.add('dragover');
       });
     });
     ['dragleave', 'drop'].forEach(function (evt) {
       journalUploader.addEventListener(evt, function (e) {
         if (!ownerMode) return;
-        e.preventDefault();
-        e.stopPropagation();
+        e.preventDefault(); e.stopPropagation();
         journalUploader.classList.remove('dragover');
       });
     });
@@ -2106,10 +2799,9 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   function renderSearchResults(query) {
     if (!searchResults) return;
     var q = (query || '').trim().toLowerCase();
-
     var matches = ALL.filter(function (p) {
       if (!q) return true;
-      var hay = (p.title + ' ' + p.note + ' ' + (p.badge || '')).replace(/&amp;/g, '&').toLowerCase();
+      var hay = (p.title + ' ' + p.note + ' ' + (p.badge || '') + ' ' + (p.category || '')).replace(/&amp;/g, '&').toLowerCase();
       return q.split(/\s+/).every(function (word) { return hay.indexOf(word) !== -1; });
     });
 
@@ -2120,18 +2812,19 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     }
 
     if (!matches.length) {
-      searchResults.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:13px;padding:24px 0">No pieces found. Try “necklace”, “jhumka”, “charm” or “bangle”.</p>';
+      searchResults.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:13px;padding:24px 0">No pieces found. Try “necklace”, “hoops”, “studs” or “charm”.</p>';
       return;
     }
 
     searchResults.innerHTML = matches.map(function (p) {
       var wished = isWished(p.id);
-      return '<div class="s-result">' +
-        '<div class="s-thumb"><img src="' + p.img + '" alt="" onerror="this.remove()"></div>' +
+      var cover = getProductCover(p);
+      return '<div class="s-result" data-product-open="' + p.id + '">' +
+        '<div class="s-thumb"><img src="' + cover.src + '" data-fallback="' + cover.fallback + '" alt="" onerror="this.onerror=null;this.src=this.getAttribute(\'data-fallback\')"></div>' +
         '<div class="s-info">' +
           '<h3>' + p.title + '</h3>' +
           '<p>' + p.note + '</p>' +
-          '<span class="s-price">' + money(p.price) + ' USD</span>' +
+          '<span class="s-price">' + money(p.price) + ' USD · 4 photos</span>' +
           '<div class="s-actions">' +
             '<button type="button" class="s-add" data-add="' + p.id + '">Add to bag</button>' +
             '<button type="button" class="s-wish' + (wished ? ' is-wish' : '') + '" data-wish-toggle="' + p.id + '" aria-label="Wishlist">' +
@@ -2144,7 +2837,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   }
 
   function openSearch() {
-    closeCart(); closeAccount(); closeWishlist(); closeSizeGuide(); closeContact(); closeJournal();
+    closeCart(); closeAccount(); closeWishlist(); closeSizeGuide(); closeContact(); closeJournal(); closeProductModal();
     searchModal.classList.add('open');
     searchOverlay.classList.add('open');
     document.body.classList.add('locked');
@@ -2165,12 +2858,12 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     });
   }
 
-  /* ============ SIZE GUIDE MODAL ============ */
+  /* ============ SIZE GUIDE ============ */
   var sizeguideModal = document.getElementById('sizeguideModal');
   var sizeguideOverlay = document.getElementById('sizeguideOverlay');
 
   function openSizeGuide() {
-    closeCart(); closeAccount(); closeWishlist(); closeSearch(); closeContact(); closeJournal();
+    closeCart(); closeAccount(); closeWishlist(); closeSearch(); closeContact(); closeJournal(); closeProductModal();
     sizeguideModal.classList.add('open');
     sizeguideOverlay.classList.add('open');
     document.body.classList.add('locked');
@@ -2188,7 +2881,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   var contactOverlay = document.getElementById('contactOverlay');
 
   function openContact() {
-    closeCart(); closeAccount(); closeWishlist(); closeSearch(); closeSizeGuide(); closeJournal();
+    closeCart(); closeAccount(); closeWishlist(); closeSearch(); closeSizeGuide(); closeJournal(); closeProductModal();
     contactModal.classList.add('open');
     contactOverlay.classList.add('open');
     document.body.classList.add('locked');
@@ -2219,9 +2912,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
       var img = document.createElement('img');
       img.src = user.picture;
       img.alt = '';
-      img.addEventListener('error', function () {
-        el.textContent = getInitials(user.name);
-      });
+      img.addEventListener('error', function () { el.textContent = getInitials(user.name); });
       el.appendChild(img);
     } else {
       el.textContent = getInitials(user.name);
@@ -2269,11 +2960,9 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     if (currentUser) {
       authView.hidden = true;
       profileView.hidden = false;
-
       renderAvatar(document.getElementById('userAvatar'), currentUser);
       document.getElementById('userName').textContent = currentUser.name || 'My Mystery Member';
       document.getElementById('userEmail').textContent = currentUser.email || '';
-
       fillProfileForm();
     } else {
       authView.hidden = false;
@@ -2296,7 +2985,8 @@ body:not(.owner-mode) .j-replace{display:none!important;}
                   (sizeguideModal && sizeguideModal.classList.contains('open')) ||
                   (contactModal && contactModal.classList.contains('open')) ||
                   (journalModal && journalModal.classList.contains('open')) ||
-                  (journalLightbox && journalLightbox.classList.contains('open'));
+                  (journalLightbox && journalLightbox.classList.contains('open')) ||
+                  (productModal && productModal.classList.contains('open'));
     document.body.classList.toggle('locked', !!anyOpen);
   }
 
@@ -2309,7 +2999,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   }
 
   function openCart() {
-    closeAccount(); closeWishlist(); closeSearch(); closeSizeGuide(); closeContact(); closeJournal();
+    closeAccount(); closeWishlist(); closeSearch(); closeSizeGuide(); closeContact(); closeJournal(); closeProductModal();
     cartEl.classList.add('open');
     overlay.classList.add('open');
     cartEl.setAttribute('aria-hidden', 'false');
@@ -2325,7 +3015,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   }
 
   function openWishlist() {
-    closeCart(); closeAccount(); closeSearch(); closeSizeGuide(); closeContact(); closeJournal();
+    closeCart(); closeAccount(); closeSearch(); closeSizeGuide(); closeContact(); closeJournal(); closeProductModal();
     renderWishlist();
     wishEl.classList.add('open');
     wishOverlay.classList.add('open');
@@ -2334,7 +3024,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   }
 
   function openAccount() {
-    closeCart(); closeWishlist(); closeSearch(); closeSizeGuide(); closeContact(); closeJournal();
+    closeCart(); closeWishlist(); closeSearch(); closeSizeGuide(); closeContact(); closeJournal(); closeProductModal();
     renderAccount();
     accountEl.classList.add('open');
     accountOverlay.classList.add('open');
@@ -2358,10 +3048,8 @@ body:not(.owner-mode) .j-replace{display:none!important;}
       sub: user.sub || ('local-' + Date.now())
     };
     saveJSON(STORAGE_USER, currentUser);
-
     profile = loadJSON(STORAGE_PROFILE) || {};
     if (!profile.fullName) profile.fullName = currentUser.name;
-
     renderAccount();
     openAccount();
     showToast('Signed in as ' + currentUser.email);
@@ -2395,12 +3083,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   function handleGoogleCredential(response) {
     try {
       var payload = decodeJwt(response.credential);
-      signInUser({
-        name: payload.name,
-        email: payload.email,
-        picture: payload.picture,
-        sub: payload.sub
-      });
+      signInUser({ name: payload.name, email: payload.email, picture: payload.picture, sub: payload.sub });
     } catch (err) {
       showToast('Google sign-in failed');
     }
@@ -2413,7 +3096,6 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     if (!gWrap || !demoBtn || !note) return;
 
     var configured = GOOGLE_CLIENT_ID && GOOGLE_CLIENT_ID.indexOf('YOUR_') !== 0;
-
     if (!configured) {
       gWrap.innerHTML = '';
       demoBtn.hidden = false;
@@ -2423,29 +3105,21 @@ body:not(.owner-mode) .j-replace{display:none!important;}
 
     function tryInit() {
       if (!window.google || !google.accounts || !google.accounts.id) return false;
-
       google.accounts.id.initialize({
         client_id: GOOGLE_CLIENT_ID,
         callback: handleGoogleCredential,
         auto_select: false
       });
-
       var width = Math.max(200, Math.min(360, gWrap.clientWidth || 320));
       google.accounts.id.renderButton(gWrap, {
-        theme: 'outline',
-        size: 'large',
-        width: width,
-        text: 'continue_with',
-        shape: 'rectangular'
+        theme: 'outline', size: 'large', width: width, text: 'continue_with', shape: 'rectangular'
       });
-
       demoBtn.hidden = true;
       note.textContent = 'Secure sign-in via Google. Profile details are saved locally in this browser demo.';
       return true;
     }
 
     if (tryInit()) return;
-
     var tries = 0;
     var timer = setInterval(function () {
       tries++;
@@ -2464,7 +3138,6 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     profileForm.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!currentUser) return;
-
       var el = profileForm.elements;
       profile = profile || {};
       profile.fullName = el.fullName.value.trim() || currentUser.name;
@@ -2482,13 +3155,10 @@ body:not(.owner-mode) .j-replace{display:none!important;}
       profile.giftWrap = el.giftWrap.checked;
       profile.whatsapp = el.whatsapp.checked;
       profile.email = currentUser.email;
-
       saveJSON(STORAGE_PROFILE, profile);
-
       currentUser.name = profile.fullName;
       saveJSON(STORAGE_USER, currentUser);
       renderAccount();
-
       if (savedMsg) {
         savedMsg.hidden = false;
         clearTimeout(savedMsg._t);
@@ -2504,12 +3174,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   var demoLoginBtn = document.getElementById('demoLoginBtn');
   if (demoLoginBtn) {
     demoLoginBtn.addEventListener('click', function () {
-      signInUser({
-        name: 'Aanya Sharma',
-        email: 'aanya@example.com',
-        picture: '',
-        sub: 'demo-user'
-      });
+      signInUser({ name: 'Aanya Sharma', email: 'aanya@example.com', picture: '', sub: 'demo-user' });
     });
   }
 
@@ -2522,10 +3187,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   var countEls = document.querySelectorAll('[data-count]');
   var THRESHOLD = 200;
 
-  function totalQty() {
-    return cart.reduce(function (n, l) { return n + l.qty; }, 0);
-  }
-
+  function totalQty() { return cart.reduce(function (n, l) { return n + l.qty; }, 0); }
   function subtotal() {
     return cart.reduce(function (n, l) {
       var p = findProduct(l.id);
@@ -2545,8 +3207,9 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     } else {
       itemsEl.innerHTML = cart.map(function (line) {
         var p = findProduct(line.id);
+        var cover = getProductCover(p);
         return '<div class="cart-row">' +
-          '<div class="cart-thumb"><img src="' + p.img + '" alt="" onerror="this.remove()"></div>' +
+          '<div class="cart-thumb"><img src="' + cover.src + '" data-fallback="' + cover.fallback + '" alt="" onerror="this.onerror=null;this.src=this.getAttribute(\'data-fallback\')"></div>' +
           '<div class="cart-info">' +
             '<h3>' + p.title + '</h3>' +
             '<p class="cart-price">' + money(p.price) + ' USD</p>' +
@@ -2564,7 +3227,6 @@ body:not(.owner-mode) .j-replace{display:none!important;}
 
     var sub = subtotal();
     subtotalEl.textContent = money(sub);
-
     if (sub >= THRESHOLD) {
       shipMsgEl.textContent = 'You’ve unlocked complimentary shipping.';
     } else {
@@ -2573,22 +3235,113 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     shipBarEl.style.width = Math.min(100, (sub / THRESHOLD) * 100) + '%';
   }
 
-  function addToCart(id) {
+  function addToCart(id, qty) {
+    var addQty = typeof qty === 'number' && qty > 0 ? qty : 1;
     var line = null;
     for (var i = 0; i < cart.length; i++) if (cart[i].id === id) line = cart[i];
-    if (line) line.qty += 1;
-    else cart.push({ id: id, qty: 1 });
+    if (line) line.qty += addQty;
+    else cart.push({ id: id, qty: addQty });
     renderCart();
     closeSearch();
+    closeProductModal();
     openCart();
   }
 
+  /* ============ NAV SCROLL SPY ============ */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-left a[data-nav-section]'));
+  var sectionOrder = ['collections', 'shop', 'journal', 'story', 'gifting'];
+
+  function highlightNav(sectionId) {
+    navLinks.forEach(function (a) {
+      var isCurrent = a.getAttribute('data-nav-section') === sectionId;
+      a.classList.toggle('is-active', isCurrent);
+      if (isCurrent) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  function updateActiveNavFromScroll() {
+    if (journalModal && journalModal.classList.contains('open')) {
+      highlightNav('journal');
+      return;
+    }
+    if (productModal && productModal.classList.contains('open')) return;
+    var scrollPos = (window.scrollY || window.pageYOffset || 0) + 140;
+    var active = '';
+    for (var i = 0; i < sectionOrder.length; i++) {
+      var id = sectionOrder[i];
+      var el = document.getElementById(id);
+      if (!el) continue;
+      var top = el.offsetTop;
+      var bottom = top + el.offsetHeight;
+      if (scrollPos >= top && scrollPos < bottom) {
+        active = id;
+        break;
+      }
+    }
+    if (!active && (window.innerHeight + window.scrollY) >= document.body.offsetHeight - 40) {
+      active = 'story';
+    }
+    if (!active && window.scrollY < 120) {
+      active = 'collections';
+    }
+    highlightNav(active);
+  }
+
+  navLinks.forEach(function (a) {
+    a.addEventListener('click', function () {
+      var sec = a.getAttribute('data-nav-section');
+      if (sec) highlightNav(sec);
+    });
+  });
+
+  /* ============ HEADER ON SCROLL ============ */
+  var header = document.getElementById('header');
+  function onScrollHeader() {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 12);
+  }
+
+  window.addEventListener('scroll', function () {
+    updateActiveNavFromScroll();
+    onScrollHeader();
+  }, { passive: true });
+  window.addEventListener('resize', updateActiveNavFromScroll);
+
   /* ============ GLOBAL CLICK ============ */
   document.addEventListener('click', function (e) {
+    /* Product modal controls */
+    if (e.target.closest('#pmPrev')) { stepProductSlide(-1); return; }
+    if (e.target.closest('#pmNext')) { stepProductSlide(1); return; }
+    if (e.target.closest('#pmQtyMinus')) {
+      pmQty = Math.max(1, pmQty - 1);
+      pmQtyVal.textContent = String(pmQty);
+      return;
+    }
+    if (e.target.closest('#pmQtyPlus')) {
+      pmQty = Math.min(20, pmQty + 1);
+      pmQtyVal.textContent = String(pmQty);
+      return;
+    }
+    if (e.target.closest('#pmAddToBag')) {
+      if (currentProduct) addToCart(currentProduct.id, pmQty);
+      return;
+    }
+    var thumbBtn = e.target.closest('[data-pm-thumb]');
+    if (thumbBtn) {
+      currentSlideIndex = parseInt(thumbBtn.getAttribute('data-pm-thumb'), 10);
+      renderProductSlides();
+      return;
+    }
+    if (e.target.closest('[data-product-close]')) {
+      closeProductModal();
+      return;
+    }
+
+    /* Journal controls */
     var jReplace = e.target.closest('[data-j-replace]');
     if (jReplace) {
-      e.preventDefault();
-      e.stopPropagation();
+      e.preventDefault(); e.stopPropagation();
       if (!ownerMode) return;
       replaceTargetIndex = parseInt(jReplace.getAttribute('data-j-replace'), 10);
       if (journalSingleFileInput) {
@@ -2623,6 +3376,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     if (e.target.closest('#jlPrev')) { stepLightbox(-1); return; }
     if (e.target.closest('#jlNext')) { stepLightbox(1); return; }
 
+    /* Search / size / contact */
     if (e.target.closest('[data-search-open]')) {
       e.preventDefault();
       var mpS = document.getElementById('mobilePanel');
@@ -2650,9 +3404,13 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     }
     if (e.target.closest('[data-contact-close]')) { closeContact(); return; }
 
+    /* Wishlist */
     var wishToggle = e.target.closest('[data-wish-toggle]');
     if (wishToggle) {
-      toggleWishlist(wishToggle.getAttribute('data-wish-toggle'));
+      e.preventDefault();
+      e.stopPropagation();
+      var wid = wishToggle.getAttribute('data-wish-toggle');
+      if (wid) toggleWishlist(wid);
       return;
     }
 
@@ -2685,12 +3443,9 @@ body:not(.owner-mode) .j-replace{display:none!important;}
       openWishlist();
       return;
     }
+    if (e.target.closest('[data-wishlist-close]')) { closeWishlist(); return; }
 
-    if (e.target.closest('[data-wishlist-close]')) {
-      closeWishlist();
-      return;
-    }
-
+    /* Account */
     var accOpen = e.target.closest('[data-account-open]');
     if (accOpen) {
       e.preventDefault();
@@ -2699,15 +3454,26 @@ body:not(.owner-mode) .j-replace{display:none!important;}
       openAccount();
       return;
     }
+    if (e.target.closest('[data-account-close]')) { closeAccount(); return; }
 
-    if (e.target.closest('[data-account-close]')) {
-      closeAccount();
+    /* Add to bag */
+    var addBtn = e.target.closest('[data-add]');
+    if (addBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      addToCart(addBtn.getAttribute('data-add'), 1);
       return;
     }
 
-    var addBtn = e.target.closest('[data-add]');
-    if (addBtn) { addToCart(addBtn.getAttribute('data-add')); return; }
+    /* Open product detail */
+    var prodOpen = e.target.closest('[data-product-open]');
+    if (prodOpen) {
+      e.preventDefault();
+      openProductModal(prodOpen.getAttribute('data-product-open'));
+      return;
+    }
 
+    /* Cart controls */
     var inc = e.target.closest('[data-inc]');
     if (inc) {
       var idI = inc.getAttribute('data-inc');
@@ -2738,7 +3504,7 @@ body:not(.owner-mode) .j-replace{display:none!important;}
   });
 
   document.addEventListener('keydown', function (e) {
-    /* Secret owner shortcut: Shift+Alt+E or Ctrl+Shift+M */
+    /* Secret owner shortcut */
     if ((e.shiftKey && e.altKey && (e.key === 'E' || e.key === 'e')) ||
         (e.ctrlKey && e.shiftKey && (e.key === 'M' || e.key === 'm'))) {
       e.preventDefault();
@@ -2753,21 +3519,25 @@ body:not(.owner-mode) .j-replace{display:none!important;}
         openLightbox(parseInt(activeCard.getAttribute('data-journal-index'), 10));
         return;
       }
+      var activeProd = document.activeElement && document.activeElement.closest('[data-product-open]');
+      if (activeProd) {
+        e.preventDefault();
+        openProductModal(activeProd.getAttribute('data-product-open'));
+        return;
+      }
     }
 
     if (e.key === 'Escape') {
-      if (journalLightbox && journalLightbox.classList.contains('open')) {
-        closeLightbox();
-        return;
-      }
-      closeCart();
-      closeAccount();
-      closeWishlist();
-      closeSearch();
-      closeSizeGuide();
-      closeContact();
-      closeJournal();
+      if (journalLightbox && journalLightbox.classList.contains('open')) { closeLightbox(); return; }
+      if (productModal && productModal.classList.contains('open')) { closeProductModal(); return; }
+      closeCart(); closeAccount(); closeWishlist(); closeSearch(); closeSizeGuide(); closeContact(); closeJournal();
     }
+
+    if (productModal && productModal.classList.contains('open')) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stepProductSlide(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); stepProductSlide(1); }
+    }
+
     if (journalLightbox && journalLightbox.classList.contains('open')) {
       if (e.key === 'ArrowLeft') stepLightbox(-1);
       if (e.key === 'ArrowRight') stepLightbox(1);
@@ -2778,21 +3548,15 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     }
   });
 
-  /* ============ CHECKOUT BUTTON ============ */
+  /* ============ CHECKOUT ============ */
   var checkoutBtn = document.getElementById('checkoutBtn');
   if (checkoutBtn) {
     checkoutBtn.addEventListener('click', function () {
       if (!currentUser) {
-        closeCart();
-        openAccount();
-        showToast('Sign in with Google to continue');
-        return;
+        closeCart(); openAccount(); showToast('Sign in with Google to continue'); return;
       }
       if (!profile || !profile.phone || !profile.address1) {
-        closeCart();
-        openAccount();
-        showToast('Add your phone & address in profile');
-        return;
+        closeCart(); openAccount(); showToast('Add your phone & address in profile'); return;
       }
       showToast('Details saved — ready for checkout');
     });
@@ -2812,14 +3576,6 @@ body:not(.owner-mode) .j-replace{display:none!important;}
       }
     });
   });
-
-  /* ============ HEADER ON SCROLL ============ */
-  var header = document.getElementById('header');
-  function onScroll() {
-    header.classList.toggle('is-scrolled', window.scrollY > 12);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
 
   /* ============ REVEAL ON SCROLL ============ */
   var observer = null;
@@ -2841,7 +3597,6 @@ body:not(.owner-mode) .j-replace{display:none!important;}
     }
     els.forEach(function (el) { observer.observe(el); });
   }
-  initReveal();
 
   /* ============ NEWSLETTER ============ */
   var form = document.getElementById('newsForm');
@@ -2854,15 +3609,38 @@ body:not(.owner-mode) .j-replace{display:none!important;}
 
   /* ============ INIT ============ */
   initOwnerMode();
+  renderGrid(document.getElementById('bestGrid'), BEST);
+  renderGrid(document.getElementById('charmGrid'), CHARMS);
   renderCart();
   renderWishlist();
   renderAccount();
   renderJournal('All');
   updateTeaserImages();
+  initReveal();
   initGoogleAuth();
+  onScrollHeader();
+  updateActiveNavFromScroll();
+
+  /* Load saved product slides from IndexedDB (larger storage) */
+  idbGetProductPhotos().then(function (saved) {
+    if (saved && Object.keys(saved).length) {
+      Object.keys(saved).forEach(function (id) {
+        productCustomPhotos[id] = saved[id];
+      });
+      if (document.getElementById('bestGrid')) renderGrid(document.getElementById('bestGrid'), BEST);
+      if (document.getElementById('charmGrid')) renderGrid(document.getElementById('charmGrid'), CHARMS);
+      renderWishlist();
+      renderCart();
+      if (searchInput) renderSearchResults(searchInput.value);
+      if (currentProduct && productModal && productModal.classList.contains('open')) {
+        renderProductSlides();
+      }
+    }
+  });
 
   window.addEventListener('load', function () {
     initGoogleAuth();
+    updateActiveNavFromScroll();
   });
 })();
 </script>
